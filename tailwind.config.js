@@ -72,6 +72,10 @@ module.exports = {
           "0%, 100%": { opacity: "0.55" },
           "50%": { opacity: "1" },
         },
+        testimonials: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
@@ -82,6 +86,7 @@ module.exports = {
         shimmer: "shimmer 3s linear infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         marquee: "marquee 28s linear infinite",
+        testimonials: "testimonials 60s linear infinite",
       },
     },
   },

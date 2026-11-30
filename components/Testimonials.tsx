@@ -1,8 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import Reveal from "./ScrollReveal";
 
 type Testimonial = {
   quote: string;
@@ -32,56 +27,40 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
+/**
+ * Avis clients qui défilent automatiquement (pause au survol),
+ * en cartes de verre sur fond beige.
+ */
 export default function Testimonials() {
-  const [index, setIndex] = useState(0);
-  const active = TESTIMONIALS[index];
-
-  const go = (dir: 1 | -1) => {
-    setIndex((prev) => (prev + dir + TESTIMONIALS.length) % TESTIMONIALS.length);
-  };
+  // Liste dupliquée pour une boucle continue
+  const track = [...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
-    <Reveal className="glass-panel mx-auto max-w-3xl p-9 text-center md:p-14">
-      <Quote className="mx-auto mb-6 text-gold-500" size={28} strokeWidth={1.5} />
-      <p className="text-balance font-heading text-xl font-medium leading-relaxed text-beige-50 md:text-2xl">
-        “{active.quote}”
-      </p>
-      <div className="mt-7">
-        <p className="text-sm font-medium text-beige-50">{active.name}</p>
-        <p className="text-xs text-beige-100/50">{active.role}</p>
-      </div>
+    <div className="group relative overflow-hidden pb-20 pt-6 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]">
 
-      <div className="mt-9 flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Témoignage précédent"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/70 transition-colors hover:border-gold-500/50 hover:text-gold-400"
-        >
-          <ChevronLeft size={16} />
-        </button>
-        <div className="flex gap-1.5">
-          {TESTIMONIALS.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`Témoignage ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? "w-6 bg-gold-500" : "w-1.5 bg-beige-100/20"
-              }`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Témoignage suivant"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/70 transition-colors hover:border-gold-500/50 hover:text-gold-400"
-        >
-          <ChevronRight size={16} />
-        </button>
+      <div className="flex w-max animate-testimonials gap-5 px-6 group-hover:[animation-play-state:paused] md:gap-6">
+        {track.map((t, i) => (
+          <figure
+            key={i}
+            aria-hidden={i >= TESTIMONIALS.length}
+            className="service-glass relative flex w-[300px] shrink-0 flex-col p-7 md:w-[400px] md:p-9"
+          >
+            <span aria-hidden className="relative font-heading text-6xl leading-none text-brown-500/30">“</span>
+            <blockquote className="relative -mt-3 flex-1 text-[15px] leading-relaxed text-ink-950/85 md:text-base">
+              {t.quote}
+            </blockquote>
+            <figcaption className="relative mt-7 flex items-center gap-3 border-t border-brown-700/10 pt-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/55 font-heading text-sm font-medium text-brown-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(78,58,34,0.12)]">
+                {t.name.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 2).toUpperCase()}
+              </span>
+              <span>
+                <span className="block text-sm font-medium text-ink-950">{t.name}</span>
+                <span className="block text-xs text-brown-800/60">{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </Reveal>
+    </div>
   );
 }

@@ -180,17 +180,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl">
-          <SectionHeading
-            eyebrow="Ils nous font confiance"
-            title="La parole à nos clients"
-            align="center"
-          />
-          <div className="mt-14">
-            <Testimonials />
-          </div>
+      {/* Testimonials — avis qui défilent en cartes de verre sur fond beige */}
+      <section className="relative overflow-hidden bg-[#EFE6D6] pb-8 pt-20 md:pb-12 md:pt-28">
+        <div className="pointer-events-none absolute -right-40 -top-20 h-[480px] w-[480px] rounded-full bg-[#d8b995]/45 blur-[110px]" />
+        <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#a18c79]/30 blur-[110px]" />
+
+        <div className="container-xl relative">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">Ils nous font confiance</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+              La parole à nos clients
+            </h2>
+          </Reveal>
+        </div>
+        <div className="relative mt-8 md:mt-12">
+          <Testimonials />
         </div>
       </section>
 

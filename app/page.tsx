@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Cpu, Gem, Waves, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceFan from "@/components/ServiceFan";
-import ValueCard from "@/components/ValueCard";
 import Testimonials from "@/components/Testimonials";
 import BlogCard from "@/components/BlogCard";
 import CTASection from "@/components/CTASection";
@@ -108,14 +107,14 @@ export default async function HomePage() {
         </div>
       </section>
       {/* Ils nous ont fait confiance */}
-<section className="section-pad border-t border-beige-100/10">
-  <div className="container-xl">
-    <SectionHeading title="Ils nous ont fait confiance" align="center" />
-    <div className="mt-14">
-      <LogoMarquee />
-    </div>
-  </div>
-</section>
+      <section className="border-y border-beige-100/10 py-10 md:py-12">
+        <div className="container-xl">
+          <p className="mb-7 text-center text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">
+            Ils nous ont fait confiance
+          </p>
+          <LogoMarquee />
+        </div>
+      </section>
 
       {/* Services overview — éventail de cartes en verre sur fond beige */}
       <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
@@ -149,45 +148,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+      {/* Values — photo « coincée » derrière (effet parallaxe) et bulles en verre */}
+      <section className="parallax-section relative overflow-hidden py-24 md:py-32">
+        <div className="parallax-bg" style={{ backgroundImage: "url(/bureau-cabinet.jpg)" }} aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(29,22,15,0.9)_0%,rgba(29,22,15,0.7)_45%,rgba(29,22,15,0.45)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink-950/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-950 to-transparent" />
+
+        <div className="container-xl relative grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
           <SectionHeading
             eyebrow={t("home.values.eyebrow")}
             title={t("home.values.title")}
             description={t("home.values.text")}
           />
-          <div className="grid gap-9 sm:grid-cols-2">
-            <ValueCard
-              index={0}
-              icon={ShieldCheck}
-              title="CONFIANCE"
-              description="Confidentialité stricte, transparence sur les délais et les honoraires, engagement contractuel clair."
-            />
-            <ValueCard
-              index={1}
-              icon={Cpu}
-              title="EXPERTISE TECHNIQUE"
-              description="Des juristes spécialisés en droit des affaires, à jour des dernières évolutions réglementaires."
-            />
-            <ValueCard
-              index={2}
-              icon={Sparkles}
-              title="MODERNITE"
-              description="Une approche legal tech : espace client digital, suivi en temps réel, formalités automatisées."
-            />
-            <ValueCard
-              index={3}
-              icon={Gem}
-              title="DISCRETION & EXIGENCE"
-              description="Un service premium et sur mesure, pensé pour les dirigeants qui n'ont pas de temps à perdre."
-            />
-            <ValueCard
-              index={4}
-              icon={Waves}
-              title="FLUIDITE"
-              description="Des process simplifiés et un accompagnement sans friction, de la prise de contact à la clôture."
-            />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { title: "Confiance", text: "Confidentialité stricte, transparence sur les délais et les honoraires, engagement contractuel clair." },
+              { title: "Expertise technique", text: "Des juristes spécialisés en droit des affaires, à jour des dernières évolutions réglementaires." },
+              { title: "Modernité", text: "Une approche legal tech : espace client digital, suivi en temps réel, formalités automatisées." },
+              { title: "Discrétion & exigence", text: "Un service premium et sur mesure, pensé pour les dirigeants qui n'ont pas de temps à perdre." },
+              { title: "Fluidité", text: "Des process simplifiés et un accompagnement sans friction, de la prise de contact à la clôture." },
+            ].map((v, i) => (
+              <Reveal key={v.title} delay={i * 90} className={i === 4 ? "sm:col-span-2" : ""}>
+                <div className="value-glass h-full p-6">
+                  <span className="glass-pill !px-4 !py-2 text-[11px] uppercase tracking-[0.18em]">{v.title}</span>
+                  <p className="mt-4 text-sm leading-relaxed text-beige-100/80">{v.text}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

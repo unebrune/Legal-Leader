@@ -27,7 +27,7 @@ export default async function AdminDashboard() {
       <h1 className="admin-title">Bonjour 👋</h1>
       <p className="mt-2 text-sm text-beige-100/55">Voici ce qui se passe sur legal-leader.fr.</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="admin-card p-5 transition-colors hover:border-gold-500/30">
             <p className="text-xs uppercase tracking-wide text-beige-100/45">{s.label}</p>
@@ -36,8 +36,8 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="admin-card p-6">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section className="admin-card min-w-0 p-6">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-heading text-base font-medium text-beige-50">
               <Inbox size={17} className="text-gold-400" /> Dernières demandes

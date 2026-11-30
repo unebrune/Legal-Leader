@@ -19,10 +19,10 @@ export default function PostForm({ post }: { post?: BlogPostRow }) {
   const [tab, setTab] = useState<"edit" | "preview">("edit");
 
   return (
-    <form action={action} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <form action={action} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       {post && <input type="hidden" name="id" value={post.id} />}
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className="admin-card space-y-5 p-6">
           <div>
             <label htmlFor="title" className="admin-label">Titre *</label>
@@ -83,7 +83,7 @@ export default function PostForm({ post }: { post?: BlogPostRow }) {
         </div>
       </div>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <div className="admin-card space-y-4 p-6">
           <label className="flex cursor-pointer items-center justify-between gap-3">
             <span className="text-sm text-beige-50">Publié sur le site</span>

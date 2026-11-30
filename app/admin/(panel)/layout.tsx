@@ -19,7 +19,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   return (
     <div className="min-h-screen bg-ink-950 md:flex">
       <AdminNav email={user.email ?? ""} newRequests={count ?? 0} />
-      <div className="min-w-0 flex-1 px-5 py-8 md:px-10 md:py-10">{children}</div>
+      <div className="min-w-0 flex-1 overflow-x-hidden px-5 py-8 md:px-10 md:py-10">{children}</div>
     </div>
   );
 }

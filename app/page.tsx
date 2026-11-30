@@ -24,11 +24,26 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-hero-gradient">
-        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 animate-pulse-glow bg-gold-glow blur-3xl" />
+      <section className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-center" style={{ backgroundImage: "url(/hero-poster.jpg)" }}>
+        <video
+          className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/hero-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
+        {/* Voile brun pour garder le texte lisible sur la vidéo claire */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(29,22,15,0.92)_0%,rgba(42,29,18,0.78)_45%,rgba(42,29,18,0.45)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
+        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.04]" />
 
-        <div className="container-xl relative flex min-h-[86vh] flex-col justify-center py-28 md:py-36">
+        <div className="container-xl relative flex min-h-[100svh] flex-col justify-center pb-20 pt-36 md:pb-28 md:pt-44">
           <p className="eyebrow mb-6 animate-fade-up">
             {t("home.hero.eyebrow")}
           </p>

@@ -24,7 +24,7 @@ export default async function CTASection() {
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/contact#devis"
-                className="inline-flex items-center justify-center rounded-full bg-ink-950 px-7 py-3.5 text-sm font-medium tracking-wide text-beige-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-8px_rgba(29,22,15,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_16px_30px_-10px_rgba(29,22,15,0.7)]"
+                className="brown-glass-btn inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-medium tracking-wide text-beige-50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 Demander un devis
               </Link>

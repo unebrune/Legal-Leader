@@ -143,7 +143,7 @@ export default async function HomePage() {
 
           <div className="mt-12 lg:mt-16">
             <ServiceFan
-              services={services.map((s) => ({ slug: s.slug, title: s.title, summary: s.summary, icon: s.icon }))}
+              services={services.map((s) => ({ slug: s.slug, title: s.title, summary: s.summary }))}
             />
           </div>
         </div>

@@ -177,6 +177,40 @@ select:focus-visible {
       0 40px 80px -24px rgba(78, 58, 34, 0.5),
       0 10px 24px -8px rgba(78, 58, 34, 0.2);
   }
+
+  /* ---- Section avec photo fixe derrière (parallaxe) ---- */
+  .parallax-section {
+    clip-path: inset(0);
+  }
+  .parallax-bg {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .parallax-section > .parallax-bg { z-index: 0; }
+  .parallax-section > :not(.parallax-bg) { z-index: 1; }
+
+  /* ---- Cartes « valeurs » en verre sombre ---- */
+  .value-glass {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(150deg, rgba(214, 178, 132, 0.16) 0%, rgba(42, 29, 18, 0.32) 60%, rgba(20, 14, 9, 0.42) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, background 0.4s ease;
+  }
+  .value-glass:hover {
+    transform: translateY(-4px);
+    border-color: rgba(241, 223, 190, 0.35);
+    background: linear-gradient(150deg, rgba(214, 178, 132, 0.24) 0%, rgba(42, 29, 18, 0.32) 60%, rgba(20, 14, 9, 0.42) 100%);
+  }
 }
 
 @layer utilities {

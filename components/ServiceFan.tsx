@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ServiceIcon from "./ServiceIcon";
 
-type FanService = { slug: string; title: string; summary: string; icon: string };
+type FanService = { slug: string; title: string; summary: string };
 
 /**
  * Services présentés en éventail de grandes cartes en verre.
@@ -47,7 +46,7 @@ export default function ServiceFan({ services }: { services: FanService[] }) {
                 opacity: dimmed ? 0.72 : 1,
               }}
             >
-              <CardContent service={s} index={i} active={isActive} />
+              <CardContent service={s} active={isActive} />
             </Link>
           );
         })}
@@ -55,13 +54,13 @@ export default function ServiceFan({ services }: { services: FanService[] }) {
 
       {/* Mobile / tablette : cartes qui défilent */}
       <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 pt-2 md:-mx-10 md:px-10 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {services.map((s, i) => (
+        {services.map((s) => (
           <Link
             key={s.slug}
             href={`/services/${s.slug}`}
             className="service-glass group flex h-[400px] w-[78vw] max-w-[320px] shrink-0 snap-center flex-col p-7"
           >
-            <CardContent service={s} index={i} active={false} />
+            <CardContent service={s} active={false} />
           </Link>
         ))}
       </div>
@@ -69,19 +68,10 @@ export default function ServiceFan({ services }: { services: FanService[] }) {
   );
 }
 
-function CardContent({ service, index, active }: { service: FanService; index: number; active: boolean }) {
+function CardContent({ service, active }: { service: FanService; active: boolean }) {
   return (
     <>
-      <div className="relative flex items-start justify-between">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/70 bg-white/45 text-brown-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_16px_rgba(78,58,34,0.12)]">
-          <ServiceIcon name={service.icon} size={24} strokeWidth={1.6} />
-        </span>
-        <span className="font-heading text-4xl font-medium text-brown-700/20">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-
-      <div className="relative mt-auto">
+      <div className="relative my-auto flex flex-col items-center text-center">
         <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-brown-500">Expertise</p>
         <h3 className="font-heading text-xl font-medium leading-tight tracking-tight text-ink-950">
           {service.title}

@@ -96,7 +96,7 @@ export default async function HomePage() {
       </section>
 
       {/* Intro — texte centré qui s'écrit au défilement, fond beige */}
-      <section className="relative overflow-hidden bg-[#EFE6D6] py-24 md:py-36">
+      <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
         <div className="container-xl relative mx-auto max-w-4xl text-center">
           <Reveal>
@@ -107,8 +107,8 @@ export default async function HomePage() {
           </Reveal>
           <ScrollWords
             text={t("home.intro.text")}
-            className="mt-10 space-y-8 md:mt-14 md:space-y-10"
-            paragraphClassName="text-balance font-heading text-[1.6rem] font-medium leading-[1.3] tracking-tight text-ink-950 md:text-[2.6rem] md:leading-[1.2]"
+            className="mx-auto mt-8 max-w-3xl space-y-6 md:mt-10 md:space-y-7"
+            paragraphClassName="text-balance font-heading text-lg font-medium leading-[1.45] tracking-tight text-ink-950 md:text-[1.55rem] md:leading-[1.4]"
           />
         </div>
       </section>

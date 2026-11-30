@@ -103,6 +103,27 @@ export default function Gavel({ className = "" }: { className?: string }) {
           <filter id="gv-soft" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="10" />
           </filter>
+          {/* Veinage du bois (vertical pour la tête, horizontal pour le manche et le socle) */}
+          <filter id="gv-grain-v" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.55 0.018" numOctaves="3" seed="7" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.01  0 0 0 0.9 -0.28" result="g" />
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="gi" />
+            <feBlend in="gi" in2="SourceGraphic" mode="multiply" />
+          </filter>
+          <filter id="gv-grain-h" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="3" seed="3" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.01  0 0 0 0.9 -0.3" result="g" />
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="gi" />
+            <feBlend in="gi" in2="SourceGraphic" mode="multiply" />
+          </filter>
+          <filter id="gv-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="6" dy="10" stdDeviation="8" floodColor="#2a1a0c" floodOpacity="0.35" />
+          </filter>
+          <linearGradient id="gv-spec" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff3dc" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+          </linearGradient>
         </defs>
 
         {/* Ombre au sol */}
@@ -110,18 +131,20 @@ export default function Gavel({ className = "" }: { className?: string }) {
 
         {/* Socle (sound block) */}
         <g ref={block} style={{ transition: "transform 120ms ease-out" }}>
-          <path d="M40 254 v26 a120 24 0 0 0 240 0 v-26 z" fill="url(#gv-block-side)" />
+          <path d="M40 254 v26 a120 24 0 0 0 240 0 v-26 z" fill="url(#gv-block-side)" filter="url(#gv-grain-h)" />
           <path d="M40 268 a120 24 0 0 0 240 0" fill="none" stroke="#d9b46a" strokeOpacity="0.55" strokeWidth="2" />
-          <ellipse cx="160" cy="254" rx="120" ry="24" fill="url(#gv-block-top)" />
+          <ellipse cx="160" cy="254" rx="120" ry="24" fill="url(#gv-block-top)" filter="url(#gv-grain-h)" />
+          <ellipse cx="160" cy="254" rx="120" ry="24" fill="none" stroke="#f0c98f" strokeOpacity="0.35" strokeWidth="1" />
           <ellipse cx="160" cy="254" rx="96" ry="18" fill="none" stroke="#2e1408" strokeOpacity="0.35" strokeWidth="1.5" />
           <ellipse cx="135" cy="248" rx="55" ry="7" fill="#ffffff" opacity="0.12" />
           <ellipse ref={glow} cx="160" cy="252" rx="90" ry="20" fill="url(#gv-glow)" opacity="0" />
         </g>
 
         {/* Marteau : pivote autour de la main (bout du manche) */}
-        <g ref={hammer} style={{ transformOrigin: "396px 212px", transformBox: "view-box", willChange: "transform" }}>
+        <g ref={hammer} filter="url(#gv-shadow)" style={{ transformOrigin: "396px 212px", transformBox: "view-box", willChange: "transform" }}>
           {/* Manche */}
-          <path d="M186 168 L392 202 Q404 206 400 216 Q396 224 386 222 L184 192 Z" fill="url(#gv-handle)" />
+          <path d="M186 168 L392 202 Q404 206 400 216 Q396 224 386 222 L184 192 Z" fill="url(#gv-handle)" filter="url(#gv-grain-h)" />
+          <path d="M186 168 L392 202 Q404 206 400 216 Q396 224 386 222 L184 192 Z" fill="none" stroke="#1e0c04" strokeOpacity="0.45" strokeWidth="1" />
           <path d="M190 172 L388 205" stroke="#e3b583" strokeOpacity="0.35" strokeWidth="2" strokeLinecap="round" />
           {/* Pommeau */}
           <ellipse cx="398" cy="212" rx="13" ry="16" fill="url(#gv-head)" transform="rotate(10 398 212)" />
@@ -131,16 +154,20 @@ export default function Gavel({ className = "" }: { className?: string }) {
 
           {/* Tête du marteau */}
           <g transform="rotate(9 160 180)">
-            <rect x="116" y="104" width="88" height="148" rx="16" fill="url(#gv-head)" />
+            <rect x="116" y="104" width="88" height="148" rx="16" fill="url(#gv-head)" filter="url(#gv-grain-v)" />
+            <rect x="116" y="104" width="88" height="148" rx="16" fill="none" stroke="#1e0c04" strokeOpacity="0.5" strokeWidth="1" />
             {/* faces de frappe */}
-            <rect x="110" y="104" width="100" height="16" rx="7" fill="url(#gv-wood)" />
-            <rect x="110" y="236" width="100" height="16" rx="7" fill="url(#gv-wood)" />
+            <rect x="110" y="104" width="100" height="16" rx="7" fill="url(#gv-head)" filter="url(#gv-grain-v)" />
+            <rect x="110" y="236" width="100" height="16" rx="7" fill="url(#gv-head)" filter="url(#gv-grain-v)" />
             {/* bagues laiton */}
             <rect x="113" y="124" width="94" height="9" rx="3" fill="url(#gv-brass)" />
             <rect x="113" y="223" width="94" height="9" rx="3" fill="url(#gv-brass)" />
             <rect x="116" y="170" width="88" height="16" rx="3" fill="url(#gv-brass)" opacity="0.9" />
+            <rect x="113" y="124" width="94" height="2" fill="#fff4d2" opacity="0.5" />
+            <rect x="113" y="223" width="94" height="2" fill="#fff4d2" opacity="0.5" />
             {/* reflet vertical */}
-            <rect x="146" y="110" width="10" height="136" rx="5" fill="#ffffff" opacity="0.14" />
+            <rect x="140" y="108" width="22" height="140" rx="8" fill="url(#gv-spec)" opacity="0.55" />
+            <rect x="149" y="126" width="3" height="104" rx="1.5" fill="#fff6e6" opacity="0.35" />
           </g>
         </g>
       </svg>

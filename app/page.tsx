@@ -198,26 +198,28 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog preview */}
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow={t("home.blog.eyebrow")}
-              title={t("home.blog.title")}
-            />
-            <Link
-              href="/blog"
-              className="link-underline inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold-400"
-            >
-              Voir tous les articles
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+      {/* Blog preview — cartes beige en verre, centrées, façon vitrine */}
+      <section className="relative overflow-hidden py-20 md:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#d8b995]/[0.12] blur-[120px]" />
+        <div className="container-xl relative">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow mb-4">{t("home.blog.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-beige-50 md:text-5xl">
+              {t("home.blog.title")}
+            </h2>
+          </Reveal>
+
+          <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:mt-16 md:grid-cols-3">
             {latestPosts.map((post, i) => (
               <BlogCard key={post.slug} post={post} index={i} />
             ))}
+          </div>
+
+          <div className="mt-12 flex justify-center">
+            <Link href="/blog" className="glass-pill gap-2 !px-6 !py-3 !text-sm">
+              Voir toutes les actualités
+              <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceFan from "@/components/ServiceFan";
+import Gavel from "@/components/Gavel";
 import Testimonials from "@/components/Testimonials";
 import BlogCard from "@/components/BlogCard";
 import CTASection from "@/components/CTASection";
@@ -128,23 +129,24 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[#a18c79]/35 blur-[110px]" />
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-[#f8efe0] blur-[90px]" />
 
+        {/* Marteau de juge, fixe en haut à droite : seul son geste suit le défilement */}
+        <Gavel className="pointer-events-none absolute right-[3%] top-10 hidden h-[200px] w-[255px] lg:block xl:right-[6%] xl:top-12 xl:h-[240px] xl:w-[305px]" />
+
         <div className="container-xl relative">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal className="max-w-2xl">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("home.expertise.eyebrow")}</p>
-              <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
-                {t("home.expertise.title")}
-              </h2>
-              <p className="mt-4 text-balance text-base leading-relaxed text-brown-800/70">{t("home.expertise.text")}</p>
-            </Reveal>
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("home.expertise.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+              {t("home.expertise.title")}
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-brown-800/70">{t("home.expertise.text")}</p>
             <Link
               href="/services"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/70 bg-white/50 px-5 py-2.5 text-sm font-medium text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_16px_rgba(78,58,34,0.12)] backdrop-blur transition-colors hover:bg-white/80 md:self-auto"
+              className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/50 px-5 py-2.5 text-sm font-medium text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_16px_rgba(78,58,34,0.12)] backdrop-blur transition-colors hover:bg-white/80"
             >
               Voir tous les services
               <ArrowRight size={15} />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="mt-12 lg:mt-16">
             <ServiceFan

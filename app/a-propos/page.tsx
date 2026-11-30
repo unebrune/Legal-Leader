@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Target, Compass, Workflow, Award } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import ValueCard from "@/components/ValueCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import RichText from "@/components/RichText";
-import { getContent } from "@/lib/content";
+import { getContent, toParagraphs } from "@/lib/content";
+import MissionStack from "@/components/MissionStack";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -45,50 +44,55 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
-          <SectionHeading
-            eyebrow={t("about.mission.eyebrow")}
-            title={t("about.mission.title")}
-          />
-          <Reveal delay={80} className="space-y-5 text-justify hyphens-auto text-base leading-relaxed text-beige-100/65">
-            <RichText text={t("about.mission.text")} />
+      {/* Notre mission — titre centré + cartes de verre qui s'empilent au défilement */}
+      <section className="relative overflow-x-clip bg-[#EFE6D6] pb-16 pt-20 md:pb-24 md:pt-28">
+        <div className="pointer-events-none absolute -left-40 top-40 h-[520px] w-[520px] rounded-full bg-[#d8b995]/50 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-40 top-[45%] h-[520px] w-[520px] rounded-full bg-[#a18c79]/40 blur-[110px]" />
+        <div className="pointer-events-none absolute bottom-20 left-1/3 h-[380px] w-[520px] rounded-full bg-[#c9a27a]/35 blur-[110px]" />
+
+        <div className="container-xl relative">
+          <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.mission.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+              {t("about.mission.title")}
+            </h2>
           </Reveal>
+
+          <MissionStack
+            items={toParagraphs(t("about.mission.text")).map((text, i) => ({
+              label: ["Nos domaines d'intervention", "Notre équipe", "La relation client", "Notre ambition"][i] ?? "",
+              text,
+            }))}
+          />
         </div>
       </section>
 
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl">
-          <SectionHeading
-            eyebrow={t("about.values.eyebrow")}
-            title={t("about.values.title")}
-            align="center"
-          />
-          <div className="mx-auto mt-14 grid max-w-4xl gap-9 sm:grid-cols-2">
-            <ValueCard
-              index={0}
-              icon={Target}
-              title="Rigueur"
-              description="Une exigence constante dans l'analyse juridique et la rédaction de vos actes."
-            />
-            <ValueCard
-              index={1}
-              icon={Compass}
-              title="Éthique"
-              description="Transparence totale sur les délais, les honoraires et les risques identifiés."
-            />
-            <ValueCard
-              index={2}
-              icon={Workflow}
-              title="Efficacité digitale"
-              description="Des outils modernes pour fluidifier chaque échange et chaque formalité."
-            />
-            <ValueCard
-              index={3}
-              icon={Award}
-              title="Engagement client"
-              description="Un juriste dédié, joignable, investi dans la réussite de votre projet."
-            />
+      {/* Nos engagements — fond beige, valeurs en rectangles de verre qui apparaissent au défilement */}
+      <section className="relative overflow-x-clip bg-[#EFE6D6] pb-24 pt-10 md:pb-32 md:pt-16">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d8b995]/40 blur-[120px]" />
+        <div className="container-xl relative">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.values.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+              {t("about.values.title")}
+            </h2>
+          </Reveal>
+          <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 md:mt-16 md:gap-6">
+            {[
+              { title: "Rigueur", text: "Une exigence constante dans l'analyse juridique et la rédaction de vos actes." },
+              { title: "Éthique", text: "Transparence totale sur les délais, les honoraires et les risques identifiés." },
+              { title: "Efficacité digitale", text: "Des outils modernes pour fluidifier chaque échange et chaque formalité." },
+              { title: "Engagement client", text: "Un juriste dédié, joignable, investi dans la réussite de votre projet." },
+            ].map((v, i) => (
+              <Reveal key={v.title} delay={i * 160} className="h-full">
+                <div className="service-glass group h-full px-7 py-9 text-center transition-transform duration-500 hover:-translate-y-1.5 md:px-9 md:py-11">
+                  <span className="mission-pill relative inline-flex rounded-full px-5 py-2 font-heading text-sm font-medium tracking-wide text-ink-950 md:text-base">
+                    {v.title}
+                  </span>
+                  <p className="relative mx-auto mt-5 max-w-sm text-[15px] leading-relaxed text-brown-800/80">{v.text}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

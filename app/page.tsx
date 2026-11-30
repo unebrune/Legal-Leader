@@ -10,7 +10,7 @@ import AnimatedCounter from "@/components/AnimatedCounter";
 import { services } from "@/lib/data/services";
 import { getPosts } from "@/lib/posts";
 import { getContent } from "@/lib/content";
-import RichText from "@/components/RichText";
+import ScrollWords from "@/components/ScrollWords";
 import LogoMarquee from "@/components/LogoMarquee";
 
 export const revalidate = 300;
@@ -94,18 +94,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="section-pad">
-        <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
-          <SectionHeading
-            eyebrow={t("home.intro.eyebrow")}
-            title={t("home.intro.title")}
-          />
-          <Reveal delay={80} className="space-y-5 text-base leading-relaxed text-beige-100/65">
-            <RichText text={t("home.intro.text")} />
+      {/* Intro — texte centré qui s'écrit au défilement, fond beige */}
+      <section className="relative overflow-hidden bg-[#EFE6D6] py-24 md:py-36">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
+        <div className="container-xl relative mx-auto max-w-4xl text-center">
+          <Reveal>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("home.intro.eyebrow")}</p>
+            <h2 className="mx-auto max-w-2xl text-balance font-heading text-2xl font-medium tracking-tight text-brown-700 md:text-3xl">
+              {t("home.intro.title")}
+            </h2>
           </Reveal>
+          <ScrollWords
+            text={t("home.intro.text")}
+            className="mt-10 space-y-8 md:mt-14 md:space-y-10"
+            paragraphClassName="text-balance font-heading text-[1.6rem] font-medium leading-[1.3] tracking-tight text-ink-950 md:text-[2.6rem] md:leading-[1.2]"
+          />
         </div>
       </section>
+
       {/* Ils nous ont fait confiance */}
       <section className="border-y border-beige-100/10 py-10 md:py-12">
         <div className="container-xl">

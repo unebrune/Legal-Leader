@@ -19,14 +19,27 @@ export default async function AboutPage() {
   const t = await getContent();
   return (
     <>
-      <section className="relative overflow-hidden bg-hero-gradient section-pad">
-        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
-        <div className="container-xl relative max-w-3xl">
-          <p className="eyebrow mb-5">{t("about.hero.eyebrow")}</p>
-          <h1 className="text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
+      {/* Header : paysage de montagnes en fond, texte centré */}
+      <section
+        className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-center"
+        style={{ backgroundImage: "url(/a-propos-montagnes.jpg)" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.62)_0%,rgba(42,29,18,0.5)_55%,rgba(42,29,18,0.35)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
+
+        <div className="container-xl relative flex min-h-[80svh] flex-col items-center justify-center pb-20 pt-32 text-center md:pb-24 md:pt-36">
+          <p className="eyebrow mb-5 text-[10px] animate-fade-up md:text-[11px]">{t("about.hero.eyebrow")}</p>
+          <h1
+            className="mx-auto max-w-2xl text-balance font-heading text-3xl font-medium leading-[1.12] tracking-tight text-beige-50 animate-fade-up md:text-[2.6rem]"
+            style={{ animationDelay: "80ms" }}
+          >
             {t("about.hero.title")}
           </h1>
-          <div className="mt-6 space-y-5 text-balance text-lg leading-relaxed text-beige-100/65">
+          <div
+            className="mx-auto mt-6 max-w-xl space-y-4 text-balance text-[15px] leading-relaxed text-beige-100/80 animate-fade-up md:text-base"
+            style={{ animationDelay: "160ms" }}
+          >
             <RichText text={t("about.hero.text")} />
           </div>
         </div>

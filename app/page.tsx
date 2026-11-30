@@ -37,58 +37,58 @@ export default async function HomePage() {
           <source src="/hero.mp4" type="video/mp4" />
         </video>
         {/* Voile brun pour garder le texte lisible sur la vidéo claire */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(29,22,15,0.92)_0%,rgba(42,29,18,0.78)_45%,rgba(42,29,18,0.45)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.82)_0%,rgba(42,29,18,0.7)_45%,rgba(42,29,18,0.5)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.04]" />
 
-        <div className="container-xl relative flex min-h-[100svh] flex-col justify-center pb-20 pt-36 md:pb-28 md:pt-44">
-          <p className="eyebrow mb-6 animate-fade-up">
+        <div className="container-xl relative flex min-h-[100svh] flex-col items-center justify-center pb-16 pt-32 text-center md:pb-20 md:pt-36">
+          <p className="eyebrow mb-5 text-[10px] animate-fade-up md:text-[11px]">
             {t("home.hero.eyebrow")}
           </p>
           <h1
-            className="max-w-3xl text-balance font-heading text-4xl font-medium leading-[1.08] tracking-tight text-beige-50 animate-fade-up sm:text-5xl md:text-6xl"
+            className="mx-auto max-w-2xl text-balance font-heading text-3xl font-medium leading-[1.1] tracking-tight text-beige-50 animate-fade-up sm:text-4xl md:text-5xl"
             style={{ animationDelay: "80ms" }}
           >
             {t("home.hero.title")}
           </h1>
           <p
-            className="mt-7 max-w-xl text-balance text-lg leading-relaxed text-beige-100/65 animate-fade-up"
+            className="mx-auto mt-5 max-w-lg text-balance text-[15px] leading-relaxed text-beige-100/70 animate-fade-up md:text-base"
             style={{ animationDelay: "160ms" }}
           >
             {t("home.hero.text")}
           </p>
           <div
-            className="mt-10 flex flex-col gap-3 animate-fade-up sm:flex-row"
+            className="mt-8 flex flex-col items-center justify-center gap-2.5 animate-fade-up sm:flex-row"
             style={{ animationDelay: "240ms" }}
           >
-            <Link href="/contact#devis" className="btn-primary">
+            <Link href="/contact#devis" className="btn-primary !px-6 !py-3 !text-[13px]">
               Demander un devis
-              <ArrowRight size={16} />
+              <ArrowRight size={15} />
             </Link>
-            <Link href="/contact" className="btn-secondary">
-              PRENDRE RDV
+            <Link href="/contact" className="glass-pill !px-6 !py-3 !text-[13px]">
+              Prendre rendez-vous
             </Link>
           </div>
 
           <dl
-            className="mt-20 grid max-w-2xl grid-cols-3 gap-8 border-t border-beige-100/10 pt-8 animate-fade-up"
+            className="mx-auto mt-14 grid w-full max-w-xl grid-cols-3 gap-4 border-t border-beige-100/15 pt-6 animate-fade-up md:mt-16 md:gap-8"
             style={{ animationDelay: "320ms" }}
           >
             <div>
-              <dt className="text-xs uppercase tracking-wide text-beige-100/45">Dossiers traités</dt>
-              <dd className="mt-1 font-heading text-2xl font-medium text-beige-50">
+              <dt className="flex min-h-[2.6em] items-end justify-center text-[10px] uppercase leading-tight tracking-wide text-beige-100/50 md:text-[11px]">Dossiers traités</dt>
+              <dd className="mt-1 font-heading text-lg font-medium text-beige-50 md:text-xl">
                 <AnimatedCounter value={10000} suffix="+" />
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-beige-100/45">Délai moyen de constitution</dt>
-              <dd className="mt-1 font-heading text-2xl font-medium text-beige-50">
+              <dt className="flex min-h-[2.6em] items-end justify-center text-[10px] uppercase leading-tight tracking-wide text-beige-100/50 md:text-[11px]">Délai moyen de constitution</dt>
+              <dd className="mt-1 font-heading text-lg font-medium text-beige-50 md:text-xl">
                 <AnimatedCounter value={24} suffix=" h" />
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-beige-100/45">Couverture</dt>
-              <dd className="mt-1 font-heading text-2xl font-medium text-beige-50">Toute la France</dd>
+              <dt className="flex min-h-[2.6em] items-end justify-center text-[10px] uppercase leading-tight tracking-wide text-beige-100/50 md:text-[11px]">Couverture</dt>
+              <dd className="mt-1 font-heading text-lg font-medium text-beige-50 md:text-xl">Toute la France</dd>
             </div>
           </dl>
         </div>

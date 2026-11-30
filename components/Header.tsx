@@ -46,14 +46,14 @@ export default function Header() {
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-8 lg:flex" aria-label="Navigation principale">
+            <nav className="hidden items-center gap-7 xl:flex xl:gap-8" aria-label="Navigation principale">
               {NAV_LINKS.map((link) => {
                 const active = pathname.startsWith(link.href);
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
+                    className={`relative whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
                       active ? "text-beige-50" : "text-beige-100/75 hover:text-beige-50"
                     }`}
                   >
@@ -64,31 +64,30 @@ export default function Header() {
               })}
             </nav>
 
-            <div className="hidden items-center gap-2 md:flex">
-              <Link href="/contact" className="glass-pill">
+            <div className="flex items-center gap-2">
+              <Link href="/contact" className="glass-pill hidden whitespace-nowrap md:inline-flex">
                 Prendre rendez-vous
               </Link>
               <Link
                 href="/contact#devis"
-                className="rounded-full bg-[#E6DAC6] px-5 py-2.5 text-xs font-medium tracking-wide text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_20px_rgba(0,0,0,0.25)] transition-all duration-300 hover:brightness-105"
+                className="hidden whitespace-nowrap rounded-full bg-[#E6DAC6] px-5 py-2.5 text-xs font-medium tracking-wide text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_20px_rgba(0,0,0,0.25)] transition-all duration-300 hover:brightness-105 md:inline-flex"
               >
                 Demander un devis
               </Link>
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                className="glass-pill !h-11 !w-11 !p-0 xl:hidden"
+                aria-expanded={open}
+                aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              >
+                {open ? <X size={18} /> : <Menu size={18} />}
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              className="glass-pill !h-11 !w-11 !p-0 lg:hidden"
-              aria-expanded={open}
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            >
-              {open ? <X size={18} /> : <Menu size={18} />}
-            </button>
           </div>
 
           {open && (
-            <nav className="relative flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3 lg:hidden" aria-label="Navigation mobile">
+            <nav className="relative flex flex-col gap-1 border-t border-white/10 px-3 pb-4 pt-3 xl:hidden" aria-label="Navigation mobile">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}

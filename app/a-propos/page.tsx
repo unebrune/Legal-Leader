@@ -5,6 +5,7 @@ import Reveal from "@/components/ScrollReveal";
 import RichText from "@/components/RichText";
 import { getContent, toParagraphs } from "@/lib/content";
 import MissionStack from "@/components/MissionStack";
+import MethodPath from "@/components/MethodPath";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -97,30 +98,28 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
-          <SectionHeading
-            eyebrow={t("about.method.eyebrow")}
-            title={t("about.method.title")}
-            description={t("about.method.text")}
-          />
-          <div className="space-y-6">
-            {[
+      {/* Notre méthodologie — chemin doré qui se dessine au scroll, étapes en verre liquide */}
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#EFE6D6_0%,#E8DBC4_50%,#EFE6D6_100%)] py-20 md:py-32">
+        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#d8b995]/55 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/40 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#fff6e8] blur-[100px]" />
+
+        <div className="container-xl relative">
+          <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.method.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-5xl">
+              {t("about.method.title")}
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-brown-800/70">{t("about.method.text")}</p>
+          </Reveal>
+
+          <MethodPath
+            steps={[
               { title: "Diagnostic initial", text: "Analyse approfondie de votre situation et de vos objectifs avant toute recommandation." },
               { title: "Suivi digitalisé", text: "Espace client sécurisé pour centraliser documents, échanges et statut de votre dossier en temps réel." },
               { title: "Contrôle qualité", text: "Double relecture juridique systématique avant toute transmission ou dépôt officiel." },
-            ].map((item, i) => (
-              <Reveal key={item.title} delay={i * 90} className="flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-500/30 font-heading text-xs font-medium text-gold-400">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="font-heading text-base font-medium text-beige-50">{item.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-beige-100/60">{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+            ]}
+          />
         </div>
       </section>
 

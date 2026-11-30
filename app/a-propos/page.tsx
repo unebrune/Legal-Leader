@@ -4,6 +4,8 @@ import SectionHeading from "@/components/SectionHeading";
 import ValueCard from "@/components/ValueCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
+import RichText from "@/components/RichText";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -11,41 +13,33 @@ export const metadata: Metadata = {
     "LegalLeader, cabinet de droit des affaires à Paris : mission, valeurs, méthodologie et positionnement legal tech au service des entrepreneurs.",
 };
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const t = await getContent();
   return (
     <>
       <section className="relative overflow-hidden bg-hero-gradient section-pad">
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
         <div className="container-xl relative max-w-3xl">
-          <p className="eyebrow mb-5">À propos de LegalLeader</p>
+          <p className="eyebrow mb-5">{t("about.hero.eyebrow")}</p>
           <h1 className="text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
-            Un cabinet juridique conçu pour les entrepreneurs d'entreprise
+            {t("about.hero.title")}
           </h1>
-          <p className="mt-6 text-balance text-lg leading-relaxed text-beige-100/65">
-            LegalLeader est une legaltech dédiée aux entrepreneurs, dirigeants et professionnels qui souhaitent créer, sécuriser et mettre en conformité leur entreprise, tout en bénéficiant d’un accompagnement juridique accessible et personnalisé. Notre objectif est simple : faciliter l’accès au droit et permettre à chaque entrepreneur de se concentrer pleinement sur le développement de son activité.
-          </p>
+          <div className="mt-6 space-y-5 text-balance text-lg leading-relaxed text-beige-100/65">
+            <RichText text={t("about.hero.text")} />
+          </div>
         </div>
       </section>
 
       <section className="section-pad">
         <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
           <SectionHeading
-            eyebrow="Notre mission"
-            title="Sécuriser juridiquement chaque étape de votre croissance"
+            eyebrow={t("about.mission.eyebrow")}
+            title={t("about.mission.title")}
           />
           <Reveal delay={80} className="space-y-5 text-justify hyphens-auto text-base leading-relaxed text-beige-100/65">
-            <p>
-              Nous intervenons à toutes les étapes de la vie d’une entreprise: création de société, modifications juridiques, approbation annuelle des comptes, fermeture ou cessation d’activité, mais également dans la protection et la sécurisation de vos projets. Dépôt de marques et de brevets, rédaction de CGV, CGU et mentions légales, contrats commerciaux, conformité juridique ou encore accompagnement dans vos différentes démarches liés a des secteurs particuliers comme le transport (DRIEAT), le médical, la restauration et tout autre secteur réglementé : 
-              LegalLeader vous accompagne de manière globale et adaptée à vos besoins
-            </p>
-            <p>
-              Notre équipe est composée de juristes spécialisés en droit des affaires, droit des sociétés et droit de la concurrence. La particularité de LegalLeader repose sur la polyvalence de ses juristes, qui associent des compétences juridiques, économiques, commerciales et digitales. Cette approche nous permet de comprendre votre entreprise dans son ensemble et de vous proposer des solutions qui prennent en compte aussi bien les enjeux juridiques que les réalités concrètes de votre activité
-            
-            Chez LegalLeader, nous plaçons également la relation avec nos clients au cœur de notre accompagnement. Chaque dossier est traité avec attention, rigueur et implication. Nous prenons le temps de comprendre votre projet, vos objectifs et vos contraintes afin de vous proposer un accompagnement réellement adapté à votre situation.
-
-Parce que derrière chaque entreprise se trouve un projet, une ambition et une vision, nous avons à cœur de participer à votre réussite car elle est également la  la nôtre
-            
-            </p>
+            <RichText text={t("about.mission.text")} />
           </Reveal>
         </div>
       </section>
@@ -53,8 +47,8 @@ Parce que derrière chaque entreprise se trouve un projet, une ambition et une v
       <section className="section-pad border-t border-beige-100/10">
         <div className="container-xl">
           <SectionHeading
-            eyebrow="Nos engagements"
-            title="Des valeurs qui structurent chaque mission"
+            eyebrow={t("about.values.eyebrow")}
+            title={t("about.values.title")}
             align="center"
           />
           <div className="mx-auto mt-14 grid max-w-4xl gap-9 sm:grid-cols-2">
@@ -89,9 +83,9 @@ Parce que derrière chaque entreprise se trouve un projet, une ambition et une v
       <section className="section-pad border-t border-beige-100/10">
         <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
           <SectionHeading
-            eyebrow="Notre méthodologie"
-            title="Rigueur juridique, exécution digitale"
-            description="Chaque dossier suit un processus structuré pour garantir précision et réactivité, du premier échange à la clôture."
+            eyebrow={t("about.method.eyebrow")}
+            title={t("about.method.title")}
+            description={t("about.method.text")}
           />
           <div className="space-y-6">
             {[
@@ -116,15 +110,12 @@ Parce que derrière chaque entreprise se trouve un projet, une ambition et une v
       <section className="section-pad border-t border-beige-100/10">
         <div className="container-xl">
           <SectionHeading
-            eyebrow="Notre positionnement"
-            title="Legal tech, sans compromis sur l'expertise"
+            eyebrow={t("about.position.eyebrow")}
+            title={t("about.position.title")}
             align="center"
           />
-          <Reveal delay={80} className="mx-auto mt-6 max-w-2xl">
-            <p className="text-balance text-center text-base leading-relaxed text-beige-100/65">
-             LegalLeader réunit expertise en droit des affaires et approche digitale pour offrir à ses clients une expérience juridique à la hauteur de leurs ambitions. Réactivité, transparence et rigueur sont les maîtres mots de notre accompagnement.
-Chaque dossier, de la création à la structuration, en passant par la protection, le développement et la transmission de l’entreprise, est traité avec la même exigence : sécuriser juridiquement votre projet sans jamais freiner son élan
-            </p>
+          <Reveal delay={80} className="mx-auto mt-6 max-w-2xl space-y-5 text-balance text-center text-base leading-relaxed text-beige-100/65">
+            <RichText text={t("about.position.text")} />
           </Reveal>
         </div>
       </section>

@@ -3,23 +3,33 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import CTASection from "@/components/CTASection";
-import { blogPosts, getPostBySlug } from "@/lib/data/blog";
+import RichText from "@/components/RichText";
+import { getPosts, getPost } from "@/lib/posts";
 
-export function generateStaticParams() {
-  return blogPosts.map((p) => ({ slug: p.slug }));
+export const revalidate = 300;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
   params: { slug: string };
-}): Metadata {
-  const post = getPostBySlug(params.slug);
+}): Promise<Metadata> {
+  const post = await getPost(params.slug);
   if (!post) return {};
 
   return {
     title: post.title,
     description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      ...(post.image ? { images: [{ url: post.image }] } : {}),
+    },
   };
 }
 
@@ -31,12 +41,12 @@ function formatDate(iso: string) {
   });
 }
 
-export default function BlogPostPage({
+export default async function BlogPostPage({
   params,
 }: {
   params: { slug: string };
 }) {
-  const post = getPostBySlug(params.slug);
+  const post = await getPost(params.slug);
   if (!post) notFound();
 
   const jsonLd = {
@@ -89,9 +99,7 @@ export default function BlogPostPage({
           )}
 
           <div className="mt-10 space-y-6 text-base leading-relaxed text-beige-100/70">
-            {post.content.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+            <RichText text={post.content} />
           </div>
         </div>
       </article>

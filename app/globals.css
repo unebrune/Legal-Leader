@@ -66,6 +66,32 @@ select:focus-visible {
   .link-underline {
     @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gold-500 after:transition-all after:duration-300 after:ease-fluid hover:after:w-full;
   }
+
+  /* ---- Espace admin ---- */
+  .admin-title {
+    @apply font-heading text-2xl font-medium tracking-tight text-beige-50 md:text-3xl;
+  }
+  .admin-card {
+    @apply rounded-2xl border border-beige-100/10 bg-brown-900/40;
+  }
+  .admin-label {
+    @apply mb-2 block text-xs font-medium uppercase tracking-wide text-beige-100/55;
+  }
+  .admin-badge {
+    @apply inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .admin-icon {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/[0.06] text-gold-400;
+  }
+  .admin-icon-btn {
+    @apply flex h-9 w-9 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/60 transition-colors hover:border-gold-500/40 hover:text-beige-50;
+  }
+  .admin-success {
+    @apply rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200;
+  }
+  .admin-error {
+    @apply rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200;
+  }
 }
 
 @layer utilities {

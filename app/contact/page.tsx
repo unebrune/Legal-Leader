@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { MapPin, Phone, Mail, MessageCircle, Linkedin, Clock } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/ScrollReveal";
+import RichText from "@/components/RichText";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact & Devis",
@@ -9,20 +11,22 @@ export const metadata: Metadata = {
     "Contactez LegalLeader pour un devis ou une consultation en droit des affaires. Cabinet basé à Paris, intervention dans toute la France.",
 };
 
-export default function ContactPage() {
+export const revalidate = 300;
+
+export default async function ContactPage() {
+  const t = await getContent();
   return (
     <>
       <section className="relative overflow-hidden bg-hero-gradient section-pad">
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
         <div className="container-xl relative">
-          <p className="eyebrow mb-5">Contact</p>
+          <p className="eyebrow mb-5">{t("contact.hero.eyebrow")}</p>
           <h1 className="max-w-2xl text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
-            Parlons de votre projet
+            {t("contact.hero.title")}
           </h1>
-          <p className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-beige-100/65">
-            Demande de devis, prise de rendez-vous avec Camilia ou question générale, notre
-            équipe vous répond sous 24h ouvrées.
-          </p>
+          <div className="mt-6 max-w-xl space-y-5 text-balance text-lg leading-relaxed text-beige-100/65">
+            <RichText text={t("contact.hero.text")} />
+          </div>
         </div>
       </section>
 
@@ -42,13 +46,13 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone size={18} className="shrink-0 text-gold-500" />
-                  <a href="tel:+33140000000" className="text-beige-100/70 hover:text-gold-400">
+                  <a href="tel:+33781239321" className="text-beige-100/70 hover:text-gold-400">
                     +33 7 81 23 93 21
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Mail size={18} className="shrink-0 text-gold-500" />
-                  <a href="mailto:contact@legalleader.fr" className="text-beige-100/70 hover:text-gold-400">
+                  <a href="mailto:contact@legal-leader.fr" className="text-beige-100/70 hover:text-gold-400">
                     contact@legal-leader.fr
                   </a>
                 </li>

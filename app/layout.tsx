@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import HideOnAdmin from "@/components/HideOnAdmin";
 
 const SITE_URL = "https://www.legal-leader.fr";
 
@@ -57,7 +58,7 @@ const jsonLd = {
     "Cabinet de droit des affaires spécialisé en création d'entreprise, modifications statutaires, contrats commerciaux et propriété intellectuelle.",
   url: SITE_URL,
   telephone: "+33-1-40-00-00-00",
-  email: "contact@legalleader.fr",
+  email: "contact@legal-leader.fr",
   address: {
     "@type": "PostalAddress",
     streetAddress: "12 avenue des Champs-Élysées",
@@ -85,10 +86,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <Header />
+        <HideOnAdmin>
+          <Header />
+        </HideOnAdmin>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <HideOnAdmin>
+          <Footer />
+          <WhatsAppButton />
+        </HideOnAdmin>
       </body>
     </html>
   );

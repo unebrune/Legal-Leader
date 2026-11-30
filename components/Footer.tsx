@@ -78,13 +78,13 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone size={16} className="shrink-0 text-gold-500" />
-              <a href="tel:+33140000000" className="hover:text-gold-400">
+              <a href="tel:+33781239321" className="hover:text-gold-400">
                 +33 7 81 23 93 21
               </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail size={16} className="shrink-0 text-gold-500" />
-              <a href="mailto:contact@legalleader.fr" className="hover:text-gold-400">
+              <a href="mailto:contact@legal-leader.fr" className="hover:text-gold-400">
                 contact@legal-leader.fr
               </a>
             </li>

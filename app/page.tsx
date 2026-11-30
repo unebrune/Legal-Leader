@@ -9,12 +9,17 @@ import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { services } from "@/lib/data/services";
-import { blogPosts } from "@/lib/data/blog";
+import { getPosts } from "@/lib/posts";
+import { getContent } from "@/lib/content";
+import RichText from "@/components/RichText";
 import LogoMarquee from "@/components/LogoMarquee";
 
-export default function HomePage() {
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const t = await getContent();
   const featuredServices = services.slice(0, 3);
-  const latestPosts = blogPosts.slice(0, 3);
+  const latestPosts = (await getPosts()).slice(0, 3);
 
   return (
     <>
@@ -25,21 +30,19 @@ export default function HomePage() {
 
         <div className="container-xl relative flex min-h-[86vh] flex-col justify-center py-28 md:py-36">
           <p className="eyebrow mb-6 animate-fade-up">
-            Cabinet spécialisé en droit des affaires | Paris
+            {t("home.hero.eyebrow")}
           </p>
           <h1
             className="max-w-3xl text-balance font-heading text-4xl font-medium leading-[1.08] tracking-tight text-beige-50 animate-fade-up sm:text-5xl md:text-6xl"
             style={{ animationDelay: "80ms" }}
           >
-            L'excellence juridique au service de vos ambitions 
+            {t("home.hero.title")}
           </h1>
           <p
             className="mt-7 max-w-xl text-balance text-lg leading-relaxed text-beige-100/65 animate-fade-up"
             style={{ animationDelay: "160ms" }}
           >
-            LEGALLEADER accompagne entrepreneurs, sociétés commerciales et
-            porteurs de projet à chaque étape de leur croissance 
-            avec la rigueur du droit et la fluidité d'un cabinet digital.
+            {t("home.hero.text")}
           </p>
           <div
             className="mt-10 flex flex-col gap-3 animate-fade-up sm:flex-row"
@@ -82,20 +85,11 @@ export default function HomePage() {
       <section className="section-pad">
         <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
           <SectionHeading
-            eyebrow="Notre positionnement"
-            title="Un cabinet juridique pensé pour le rythme des entrepreneurs"
+            eyebrow={t("home.intro.eyebrow")}
+            title={t("home.intro.title")}
           />
           <Reveal delay={80} className="space-y-5 text-base leading-relaxed text-beige-100/65">
-            <p>
-              LegalLeader réunit expertise en droit des affaires et approche
-              legal tech pour offrir à ses clients une expérience à la hauteur
-              de leurs ambitions : réactive, transparente et rigoureuse.
-            </p>
-            <p>
-              Chaque dossier : création, structuration, protection ou
-              transmission est traité avec la même exigence : sécuriser
-              juridiquement votre projet sans jamais freiner son élan.
-            </p>
+            <RichText text={t("home.intro.text")} />
           </Reveal>
         </div>
       </section>
@@ -114,9 +108,9 @@ export default function HomePage() {
         <div className="container-xl">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
-              eyebrow="Notre expertise"
-              title="Un accompagnement juridique complet, du premier jour à la croissance"
-              description="De la constitution à la protection de vos actifs immatériels, nos juristes couvrent l'intégralité du cycle de vie de votre société."
+              eyebrow={t("home.expertise.eyebrow")}
+              title={t("home.expertise.title")}
+              description={t("home.expertise.text")}
             />
             <Link
               href="/services"
@@ -139,9 +133,9 @@ export default function HomePage() {
       <section className="section-pad border-t border-beige-100/10">
         <div className="container-xl grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <SectionHeading
-            eyebrow="Pourquoi LegalLeader"
-            title="Une exigence constante, une expérience fluide"
-            description="Cinq principes guident chacun de nos accompagnements, du premier échange à la clôture de votre dossier."
+            eyebrow={t("home.values.eyebrow")}
+            title={t("home.values.title")}
+            description={t("home.values.text")}
           />
           <div className="grid gap-9 sm:grid-cols-2">
             <ValueCard
@@ -197,8 +191,8 @@ export default function HomePage() {
         <div className="container-xl">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
-              eyebrow="Actualités juridiques"
-              title="Nos derniers décryptages pour entrepreneurs"
+              eyebrow={t("home.blog.eyebrow")}
+              title={t("home.blog.title")}
             />
             <Link
               href="/blog"

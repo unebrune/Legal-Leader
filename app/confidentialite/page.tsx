@@ -105,7 +105,7 @@ AvenueMarceau PARIS
 Afin de protéger les données des personnes concernées, LegalLeader pourra demander des
 informations complémentaires permettant de vérifier l'identité du demandeur lorsqu'il existe un
 doute raisonnable sur celle-ci. 
-              <a href="mailto:contact@legalleader.fr" className="text-gold-400 hover:underline">
+              <a href="mailto:contact@legal-leader.fr" className="text-gold-400 hover:underline">
                 contact@legal-leader.fr
               </a>
               .

@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/espace-client/tableau-de-bord"],
+      disallow: ["/espace-client/tableau-de-bord", "/admin"],
     },
-    sitemap: "https://www.legalleader.fr/sitemap.xml",
+    sitemap: "https://www.legal-leader.fr/sitemap.xml",
   };
 }

@@ -6,6 +6,8 @@ import ServiceCard from "@/components/ServiceCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services } from "@/lib/data/services";
+import RichText from "@/components/RichText";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Nos services juridiques pour entreprises",
@@ -13,26 +15,21 @@ export const metadata: Metadata = {
     "Création de société (SAS, SARL, SCI), modifications statutaires, fermeture d'entreprise, contrats commerciaux, propriété intellectuelle et veille juridique annuelle. Cabinet basé à Paris, intervenant dans toute la France.",
 };
 
-export default function ServicesPage() {
+export const revalidate = 300;
+
+export default async function ServicesPage() {
+  const t = await getContent();
   return (
     <>
       <section className="relative overflow-hidden bg-hero-gradient section-pad">
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
         <div className="container-xl relative">
-          <p className="eyebrow mb-5">Nos services</p>
+          <p className="eyebrow mb-5">{t("services.hero.eyebrow")}</p>
           <h1 className="max-w-2xl text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
-            LegalLeader accompagne les entrepreneurs dans la création, la gestion et l’évolution de leur activité.
+            {t("services.hero.title")}
           </h1>
           <div className="mt-6 max-w-xl space-y-8 text-justify hyphens-auto text-lg leading-relaxed text-beige-100/65">
-            <p>
-              Nos prestations couvrent les formalités en droit des sociétés, la rédaction de documents juridiques, la protection de l’activité et le suivi des obligations légales. Nous apportons également une information juridique claire pour aider les dirigeants à comprendre les enjeux de leurs décisions.
-            </p>
-            <p>
-              Notre approche repose sur la rigueur, la clarté et la proximité. Chaque intervention vise à répondre à un besoin concret, tout en donnant à nos clients une meilleure compréhension de leurs démarches et de leurs obligations.
-            </p>
-            <p>
-              LegalLeader propose également des formations dans ses domaines d’expertise, destinées aux entrepreneurs, aux professionnels et aux futurs praticiens qui souhaitent développer leurs compétences et gagner en autonomie.
-            </p>
+            <RichText text={t("services.hero.text")} />
           </div>
         </div>
       </section>

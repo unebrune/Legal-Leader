@@ -13,7 +13,7 @@ export type BlogPost = {
 // See lib/supabase/client.ts for the query used by app/blog/page.tsx.
 export const blogPosts: BlogPost[] = [
   {
-   slug: "choisir-statut-juridique-sas-sarl",
+   slug: "facturation-electronique-2026",
     title: "Facturation électronique : ce qui change pour les entreprises à compter de 2026",
     excerpt:
       "Depuis le 1er septembre 2026, la réforme de la facturation électronique est officiellement entrée dans sa phase opérationnelle en France. Cette évolution constitue un changement important dans les habitudes de facturation des entreprises : à terme, l’envoi d’une simple facture au format PDF par e-mail ne suffira plus pour les opérations entrant dans le champ de la réforme",
@@ -47,7 +47,7 @@ export const blogPosts: BlogPost[] = [
   ],
   },
   {
-    slug: "transfert-siege-social-etapes",
+    slug: "cession-entreprise-information-salaries-2026",
     title: "Cession d’entreprise : l’information préalable des salariés simplifiée en 2026",
     excerpt:
       "La loi n° 2026-403 du 26 mai 2026 de simplification de la vie économique a modifié les règles applicables à l’information des salariés en cas de cession d’entreprise. L’objectif est d’alléger les contraintes pesant sur les dirigeants tout en maintenant, dans les cas prévus par la loi, la possibilité pour les salariés de présenter une offre de reprise",
@@ -87,7 +87,7 @@ export const blogPosts: BlogPost[] = [
   ],
   },
   {
-    slug: "proteger-marque-depot-inpi",
+    slug: "loi-simplification-vie-economique-2026",
     title: "Loi de simplification de la vie économique 2026",
     excerpt:
       "Promulguée le 26 mai 2026, la loi n° 2026-403 de simplification de la vie économique introduit de nombreuses mesures destinées à alléger les démarches des entreprises, à faciliter leurs relations avec l’administration, les banques et les assureurs, à moderniser la commande publique et à sécuriser certaines opérations de transmission.",

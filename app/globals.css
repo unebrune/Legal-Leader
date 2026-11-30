@@ -233,6 +233,31 @@ select:focus-visible {
       0 44px 80px -28px rgba(0, 0, 0, 0.75),
       0 0 60px -10px rgba(216, 185, 149, 0.35);
   }
+
+  /* ---- Bulle de verre « Prochaine étape » (fond beige) ---- */
+  .cta-glass {
+    position: relative;
+    overflow: hidden;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 252, 246, 0.32) 50%, rgba(255, 255, 255, 0.45) 100%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -2px 0 rgba(122, 90, 54, 0.12),
+      inset 0 0 40px rgba(255, 255, 255, 0.35),
+      0 40px 80px -30px rgba(78, 58, 34, 0.45),
+      0 10px 24px -10px rgba(78, 58, 34, 0.2);
+  }
+  /* reflet lumineux en haut de la bulle */
+  .cta-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 55% 0;
+    background: radial-gradient(120% 100% at 30% 0%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+  }
 }
 
 @layer utilities {

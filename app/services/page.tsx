@@ -6,7 +6,7 @@ import ServiceCard from "@/components/ServiceCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services } from "@/lib/data/services";
-import RichText from "@/components/RichText";
+import ScrollWords from "@/components/ScrollWords";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -21,16 +21,36 @@ export default async function ServicesPage() {
   const t = await getContent();
   return (
     <>
-      <section className="relative overflow-hidden bg-hero-gradient section-pad">
-        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
-        <div className="container-xl relative">
-          <p className="eyebrow mb-5">{t("services.hero.eyebrow")}</p>
-          <h1 className="max-w-2xl text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
+      {/* Header : fond animé, uniquement le grand titre */}
+      <section className="hero-video-section relative overflow-hidden bg-ink-950">
+        <div
+          className="services-hero-bg absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/services-montagnes.jpg)" }}
+          aria-hidden="true"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.55)_0%,rgba(42,29,18,0.45)_55%,rgba(42,29,18,0.3)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />
+
+        <div className="container-xl relative flex min-h-[78svh] flex-col items-center justify-center pb-20 pt-32 text-center md:pt-36">
+          <p className="eyebrow mb-5 text-[10px] animate-fade-up md:text-[11px]">{t("services.hero.eyebrow")}</p>
+          <h1
+            className="mx-auto max-w-3xl text-balance font-heading text-3xl font-medium leading-[1.12] tracking-tight text-white animate-fade-up [text-shadow:0_2px_30px_rgba(29,22,15,0.45)] md:text-[2.8rem]"
+            style={{ animationDelay: "80ms" }}
+          >
             {t("services.hero.title")}
           </h1>
-          <div className="mt-6 max-w-xl space-y-8 text-justify hyphens-auto text-lg leading-relaxed text-beige-100/65">
-            <RichText text={t("services.hero.text")} />
-          </div>
+        </div>
+      </section>
+
+      {/* Texte de présentation : il s'écrit au fil du défilement */}
+      <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
+        <div className="container-xl relative mx-auto max-w-4xl text-center">
+          <ScrollWords
+            text={t("services.hero.text")}
+            className="mx-auto max-w-3xl space-y-8 md:space-y-10"
+            paragraphClassName="text-balance font-heading text-lg font-medium leading-[1.5] tracking-tight text-ink-950 md:text-[1.45rem] md:leading-[1.45]"
+          />
         </div>
       </section>
 

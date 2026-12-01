@@ -141,7 +141,7 @@ export default function MethodPath({ steps }: { steps: Step[] }) {
           </radialGradient>
         </defs>
         {/* trace fantôme (chemin complet, très discret) */}
-        <path d={d} fill="none" stroke="#7a5a36" strokeOpacity="0.14" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
+        <path d={d} fill="none" stroke="#e9cf9f" strokeOpacity="0.22" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
         {/* halo lumineux */}
         <path ref={glow} d={d} fill="none" stroke="#e9cf9f" strokeOpacity="0.75" strokeWidth="10" strokeLinecap="round" filter="url(#mp-blur)" />
         {/* trait principal */}

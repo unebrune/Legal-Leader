@@ -99,18 +99,18 @@ export default async function AboutPage() {
       </section>
 
       {/* Notre méthodologie — chemin doré qui se dessine au scroll, étapes en verre liquide */}
-      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#EFE6D6_0%,#E8DBC4_50%,#EFE6D6_100%)] py-20 md:py-32">
-        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#d8b995]/55 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/40 blur-[120px]" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#fff6e8] blur-[100px]" />
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#2a1d12_0%,#3a2817_50%,#2a1d12_100%)] py-20 md:py-32">
+        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/25 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#d8b995]/20 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#8a6238]/30 blur-[100px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.method.eyebrow")}</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-5xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">{t("about.method.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-beige-50 md:text-5xl">
               {t("about.method.title")}
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-brown-800/70">{t("about.method.text")}</p>
+            <p className="mx-auto mt-5 max-w-xl text-balance text-base leading-relaxed text-beige-100/70">{t("about.method.text")}</p>
           </Reveal>
 
           <MethodPath

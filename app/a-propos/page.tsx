@@ -59,12 +59,37 @@ export default async function AboutPage() {
             </h2>
           </Reveal>
 
-          <MissionStack
-            items={toParagraphs(t("about.mission.text")).map((text, i) => ({
-              label: ["Nos domaines d'intervention", "Notre équipe", "La relation client", "Notre ambition"][i] ?? "",
-              text,
-            }))}
-          />
+          <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+            <MissionStack
+              items={toParagraphs(t("about.mission.text")).map((text, i) => ({
+                label: ["Nos domaines d'intervention", "Notre équipe", "La relation client", "Notre ambition"][i] ?? "",
+                text,
+              }))}
+            />
+
+            {/* Vidéo dans un cadre en verre, qui reste visible pendant le défilement */}
+            <div className="order-first lg:sticky lg:top-28 lg:order-none">
+              <div className="video-glass mx-auto max-w-md p-3 md:p-3.5">
+                <div className="relative overflow-hidden rounded-[24px]">
+                  <video
+                    className="aspect-[4/5] w-full object-cover"
+                    src="/mission.mp4"
+                    poster="/mission-poster.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                  />
+                  <div className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35),inset_0_-60px_80px_-40px_rgba(29,22,15,0.35)]" />
+                </div>
+                <div className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/40 bg-white/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                  Droit des affaires
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

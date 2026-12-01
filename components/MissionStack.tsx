@@ -46,7 +46,7 @@ export default function MissionStack({ items }: { items: { label: string; text: 
   }, [items.length]);
 
   return (
-    <div className="relative mx-auto max-w-3xl">
+    <div className="relative">
       {items.map((item, i) => (
         <div
           key={i}
@@ -57,14 +57,14 @@ export default function MissionStack({ items }: { items: { label: string; text: 
             ref={(el) => {
               refs.current[i] = el;
             }}
-            className="mission-glass origin-top px-7 py-10 text-center transition-[filter] duration-200 md:px-14 md:py-14"
+            className="mission-glass origin-top px-6 py-8 text-left transition-[filter] duration-200 md:px-9 md:py-10"
           >
             {item.label && (
-              <span className="mission-pill mb-6 inline-flex items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-brown-700">
+              <span className="mission-pill mb-5 inline-flex items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-brown-700">
                 {item.label}
               </span>
             )}
-            <p className="mx-auto max-w-2xl text-balance text-[15px] leading-[1.75] text-brown-800/85 md:text-[17px]">
+            <p className="text-[14px] leading-[1.75] text-brown-800/85 md:text-[15px]">
               {item.text}
             </p>
           </div>

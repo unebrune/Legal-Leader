@@ -70,7 +70,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/contact#devis"
-                className="hidden whitespace-nowrap rounded-full bg-[#E6DAC6] px-4 py-2 text-[11px] font-medium tracking-wide text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_20px_rgba(0,0,0,0.25)] transition-all duration-300 hover:brightness-105 md:inline-flex"
+                className="hidden whitespace-nowrap rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-4 py-2 text-[11px] font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A] md:inline-flex"
               >
                 Demander un devis
               </Link>
@@ -101,7 +101,7 @@ export default function Header() {
                 <Link href="/contact" className="glass-pill w-full !py-3">
                   Prendre rendez-vous
                 </Link>
-                <Link href="/contact#devis" className="rounded-full bg-[#E6DAC6] py-3 text-center text-xs font-medium tracking-wide text-ink-950">
+                <Link href="/contact#devis" className="rounded-full bg-[#531B24] py-3 text-center text-xs font-medium tracking-wide text-[#F5ECDF] transition-colors hover:bg-[#6E4A2A]">
                   Demander un devis
                 </Link>
               </div>

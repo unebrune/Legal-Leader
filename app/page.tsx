@@ -134,7 +134,7 @@ export default async function HomePage() {
             <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-brown-800/70">{t("home.expertise.text")}</p>
             <Link
               href="/services"
-              className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/50 px-5 py-2.5 text-sm font-medium text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_16px_rgba(78,58,34,0.12)] backdrop-blur transition-colors hover:bg-white/80"
+              className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-5 py-2.5 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_16px_-6px_rgba(83,27,36,0.55)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]"
             >
               Voir tous les services
               <ArrowRight size={15} />

@@ -43,19 +43,19 @@ export default function Testimonials() {
           <figure
             key={i}
             aria-hidden={i >= TESTIMONIALS.length}
-            className="service-glass relative flex w-[300px] shrink-0 flex-col p-7 md:w-[400px] md:p-9"
+            className="bordeaux-glass relative flex w-[300px] shrink-0 flex-col p-7 md:w-[400px] md:p-9"
           >
-            <span aria-hidden className="relative font-heading text-6xl leading-none text-brown-500/30">“</span>
-            <blockquote className="relative -mt-3 flex-1 text-[15px] leading-relaxed text-ink-950/85 md:text-base">
+            <span aria-hidden className="relative font-heading text-6xl leading-none text-[#E9C9B0]/40">“</span>
+            <blockquote className="relative -mt-3 flex-1 text-[15px] leading-relaxed text-[#F5ECDF]/90 md:text-base">
               {t.quote}
             </blockquote>
-            <figcaption className="relative mt-7 flex items-center gap-3 border-t border-brown-700/10 pt-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/55 font-heading text-sm font-medium text-brown-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(78,58,34,0.12)]">
+            <figcaption className="relative mt-7 flex items-center gap-3 border-t border-white/15 pt-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/15 font-heading text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_12px_rgba(0,0,0,0.2)]">
                 {t.name.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 2).toUpperCase()}
               </span>
               <span>
-                <span className="block text-sm font-medium text-ink-950">{t.name}</span>
-                <span className="block text-xs text-brown-800/60">{t.role}</span>
+                <span className="block text-sm font-medium text-[#F5ECDF]">{t.name}</span>
+                <span className="block text-xs text-[#F5ECDF]/60">{t.role}</span>
               </span>
             </figcaption>
           </figure>

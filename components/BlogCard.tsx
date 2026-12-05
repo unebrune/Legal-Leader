@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { ArrowRight, ImageIcon } from "lucide-react";
 import Reveal from "./ScrollReveal";
 import type { BlogPost } from "@/lib/data/blog";
 
@@ -52,9 +52,9 @@ export default function BlogCard({
             {post.title}
           </h3>
           <div className="mt-auto flex items-center justify-between pt-5">
-            <span className="text-sm font-medium text-brown-700">Lire l'article</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/80 bg-white/60 text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(78,58,34,0.15)] transition-all duration-300 group-hover:bg-ink-950 group-hover:text-beige-50">
-              <ArrowUpRight size={16} />
+            <span className="text-sm font-medium text-[#531B24]">Lire l'article</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#7a2f3b]/60 bg-[#531B24] text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_4px_12px_rgba(83,27,36,0.35)] transition-all duration-300 group-hover:border-[#9a6b42]/60 group-hover:bg-[#6E4A2A]">
+              <ArrowRight size={16} />
             </span>
           </div>
         </div>

@@ -217,7 +217,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <Link href="/blog" className="glass-pill gap-2 !px-6 !py-3 !text-sm">
+            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-6 py-3 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]">
               Voir toutes les actualités
               <ArrowRight size={15} />
             </Link>

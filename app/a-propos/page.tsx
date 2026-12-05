@@ -21,8 +21,8 @@ export default async function AboutPage() {
     <>
       {/* Header : paysage de montagnes en fond, texte centré */}
       <section
-        className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-[center_40%]"
-        style={{ backgroundImage: "url(/a-propos-bureau.jpg)" }}
+        className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-center"
+        style={{ backgroundImage: "url(/a-propos-salon.jpg)" }}
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.62)_0%,rgba(42,29,18,0.5)_55%,rgba(42,29,18,0.35)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />

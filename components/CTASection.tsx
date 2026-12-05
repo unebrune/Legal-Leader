@@ -12,25 +12,25 @@ export default async function CTASection() {
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-[260px] w-[520px] -translate-x-1/2 rounded-full bg-[#c9a27a]/35 blur-[90px]" />
 
       <div className="container-xl relative">
-        <Reveal className="cta-glass mx-auto max-w-5xl px-7 py-14 text-center md:px-16 md:py-20">
+        <Reveal className="bordeaux-glass relative overflow-hidden !rounded-[36px] mx-auto max-w-5xl px-7 py-14 text-center md:px-16 md:py-20">
           <div className="relative">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("cta.eyebrow")}</p>
-            <h2 className="mx-auto max-w-xl text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">{t("cta.eyebrow")}</p>
+            <h2 className="mx-auto max-w-xl text-balance font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">
               {t("cta.title")}
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-balance text-brown-800/70">
+            <p className="mx-auto mt-5 max-w-lg text-balance text-[#F5ECDF]/70">
               {t("cta.text")}
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/contact#devis"
-                className="brown-glass-btn inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-medium tracking-wide text-beige-50 transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-full border border-[#ffd2d7]/35 bg-[#3A1018] px-7 py-3.5 text-sm font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.2),0_10px_24px_-10px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]"
               >
                 Demander un devis
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/80 bg-white/55 px-7 py-3.5 text-sm font-medium tracking-wide text-ink-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_8px_20px_-8px_rgba(78,58,34,0.3)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/80"
+                className="inline-flex items-center justify-center rounded-full border border-white/80 bg-[#F5ECDF] px-7 py-3.5 text-sm font-medium tracking-wide text-[#531B24] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_8px_20px_-8px_rgba(78,58,34,0.3)] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
               >
                 Prendre rendez-vous
               </Link>

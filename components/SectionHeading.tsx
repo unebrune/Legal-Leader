@@ -5,16 +5,18 @@ export default function SectionHeading({
   title,
   description,
   align = "left",
+  titleClassName = "text-beige-50",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
+  titleClassName?: string;
 }) {
   return (
     <Reveal className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-      <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-beige-50 md:text-4xl">
+      <h2 className={`text-balance font-heading text-3xl font-medium tracking-tight md:text-4xl ${titleClassName}`}>
         {title}
       </h2>
       {description && (

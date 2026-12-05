@@ -55,9 +55,8 @@ export default async function HomePage() {
             className="mt-8 flex flex-col items-center justify-center gap-2.5 animate-fade-up sm:flex-row"
             style={{ animationDelay: "240ms" }}
           >
-            <Link href="/contact#devis" className="btn-primary !px-6 !py-3 !text-[13px]">
+            <Link href="/contact#devis" className="inline-flex items-center justify-center rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-6 py-3 text-[13px] font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]">
               Demander un devis
-              <ArrowRight size={15} />
             </Link>
             <Link href="/contact" className="glass-pill !px-6 !py-3 !text-[13px]">
               Prendre rendez-vous
@@ -160,6 +159,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow={t("home.values.eyebrow")}
             title={t("home.values.title")}
+            titleClassName="text-[#B4566A]"
             description={t("home.values.text")}
           />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -205,7 +205,7 @@ export default async function HomePage() {
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow mb-4">{t("home.blog.eyebrow")}</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-beige-50 md:text-5xl">
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#B4566A] md:text-5xl">
               {t("home.blog.title")}
             </h2>
           </Reveal>

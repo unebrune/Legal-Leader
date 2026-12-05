@@ -72,7 +72,7 @@ function CardContent({ service, active }: { service: FanService; active: boolean
   return (
     <>
       <div className="relative my-auto flex flex-col items-center text-center">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-brown-500">Expertise</p>
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#531B24]">Expertise</p>
         <h3 className="font-heading text-xl font-medium leading-tight tracking-tight text-ink-950">
           {service.title}
         </h3>

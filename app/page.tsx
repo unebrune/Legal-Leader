@@ -93,7 +93,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
         <div className="container-xl relative mx-auto max-w-4xl text-center">
           <Reveal>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("home.intro.eyebrow")}</p>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("home.intro.eyebrow")}</p>
             <h2 className="mx-auto max-w-2xl text-balance font-heading text-2xl font-medium tracking-tight text-brown-700 md:text-3xl">
               {t("home.intro.title")}
             </h2>
@@ -127,7 +127,7 @@ export default async function HomePage() {
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("home.expertise.eyebrow")}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("home.expertise.eyebrow")}</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("home.expertise.title")}
             </h2>
@@ -188,7 +188,7 @@ export default async function HomePage() {
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">Ils nous font confiance</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">Ils nous font confiance</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               La parole à nos clients
             </h2>

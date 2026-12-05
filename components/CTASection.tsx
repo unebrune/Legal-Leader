@@ -14,7 +14,7 @@ export default async function CTASection() {
       <div className="container-xl relative">
         <Reveal className="cta-glass mx-auto max-w-5xl px-7 py-14 text-center md:px-16 md:py-20">
           <div className="relative">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("cta.eyebrow")}</p>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("cta.eyebrow")}</p>
             <h2 className="mx-auto max-w-xl text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("cta.title")}
             </h2>

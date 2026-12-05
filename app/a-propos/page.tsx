@@ -53,7 +53,7 @@ export default async function AboutPage() {
 
         <div className="container-xl relative">
           <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.mission.eyebrow")}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("about.mission.eyebrow")}</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("about.mission.title")}
             </h2>
@@ -98,7 +98,7 @@ export default async function AboutPage() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d8b995]/40 blur-[120px]" />
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brown-500">{t("about.values.eyebrow")}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("about.values.eyebrow")}</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("about.values.title")}
             </h2>

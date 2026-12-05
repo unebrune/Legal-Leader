@@ -444,6 +444,20 @@ select:focus-visible {
   @media (prefers-reduced-motion: reduce) {
     .services-hero-bg { animation: none; }
   }
+
+  /* ---- Header accueil : zoom doux en boucle ---- */
+  .hero-zoom {
+    animation: hero-zoom 18s ease-in-out infinite;
+    transform-origin: 50% 45%;
+    will-change: transform;
+  }
+  @keyframes hero-zoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-zoom { animation: none; }
+  }
 }
 
 @layer utilities {

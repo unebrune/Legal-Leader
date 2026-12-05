@@ -23,20 +23,13 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-center" style={{ backgroundImage: "url(/hero-poster.jpg)" }}>
-        <video
-          className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/hero-poster.jpg"
+      <section className="hero-video-section relative overflow-hidden bg-ink-950">
+        {/* Photo de fond : léger zoom puis retour, en boucle */}
+        <div
+          className="hero-zoom absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/hero-hemicycle.jpg)" }}
           aria-hidden="true"
-        >
-          <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/hero.mp4" type="video/mp4" />
-        </video>
+        />
         {/* Voile brun pour garder le texte lisible sur la vidéo claire */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.82)_0%,rgba(42,29,18,0.7)_45%,rgba(42,29,18,0.5)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />

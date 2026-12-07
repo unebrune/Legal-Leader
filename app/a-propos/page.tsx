@@ -45,50 +45,44 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Notre mission — titre centré + cartes de verre qui s'empilent au défilement */}
-      <section className="relative overflow-x-clip bg-[#EFE6D6] pb-16 pt-20 md:pb-24 md:pt-28">
-        <div className="pointer-events-none absolute -left-40 top-40 h-[520px] w-[520px] rounded-full bg-[#d8b995]/50 blur-[110px]" />
-        <div className="pointer-events-none absolute -right-40 top-[45%] h-[520px] w-[520px] rounded-full bg-[#a18c79]/40 blur-[110px]" />
-        <div className="pointer-events-none absolute bottom-20 left-1/3 h-[380px] w-[520px] rounded-full bg-[#c9a27a]/35 blur-[110px]" />
+      {/* Notre mission — papier peint damassé bordeaux, image à gauche, cartes de verre à droite */}
+      <section
+        className="relative overflow-x-clip bg-[#4a1820] pb-16 pt-20 md:pb-24 md:pt-28"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(40,10,16,0.1)_0%,rgba(30,8,12,0.45)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink-950/60 to-transparent" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("about.mission.eyebrow")}</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">{t("about.mission.eyebrow")}</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">
               {t("about.mission.title")}
             </h2>
           </Reveal>
 
           <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+            {/* Image du bureau, sans bordure, en zoom lent continu — reste visible pendant le défilement */}
+            <div className="lg:sticky lg:top-28">
+              <div className="relative mx-auto max-w-md overflow-hidden rounded-[30px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
+                <img
+                  src="/mission-bureau.jpg"
+                  alt="Bureau du cabinet LegalLeader"
+                  className="hero-zoom aspect-[4/5] w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(29,10,14,0.45),transparent_45%)]" />
+                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/40 bg-white/15 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                  Droit des affaires
+                </div>
+              </div>
+            </div>
+
             <MissionStack
               items={toParagraphs(t("about.mission.text")).map((text, i) => ({
                 label: ["Nos domaines d'intervention", "Notre équipe", "La relation client", "Notre ambition"][i] ?? "",
                 text,
               }))}
             />
-
-            {/* Vidéo dans un cadre en verre, qui reste visible pendant le défilement */}
-            <div className="order-first lg:sticky lg:top-28 lg:order-none">
-              <div className="video-glass mx-auto max-w-md p-3 md:p-3.5">
-                <div className="relative overflow-hidden rounded-[24px]">
-                  <video
-                    className="aspect-[4/5] w-full object-cover"
-                    src="/mission.mp4"
-                    poster="/mission-poster.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-hidden="true"
-                  />
-                  <div className="pointer-events-none absolute inset-0 rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35),inset_0_-60px_80px_-40px_rgba(29,22,15,0.35)]" />
-                </div>
-                <div className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/40 bg-white/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                  Droit des affaires
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -124,10 +118,10 @@ export default async function AboutPage() {
       </section>
 
       {/* Notre méthodologie — chemin doré qui se dessine au scroll, étapes en verre liquide */}
-      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#2a1d12_0%,#3a2817_50%,#2a1d12_100%)] py-20 md:py-32">
-        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/25 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#d8b995]/20 blur-[120px]" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#8a6238]/30 blur-[100px]" />
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#2e0d13_0%,#531B24_50%,#2e0d13_100%)] py-20 md:py-32">
+        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#a0404f]/30 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/15 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#7a2a38]/40 blur-[100px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">

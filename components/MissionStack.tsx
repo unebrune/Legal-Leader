@@ -57,14 +57,14 @@ export default function MissionStack({ items }: { items: { label: string; text: 
             ref={(el) => {
               refs.current[i] = el;
             }}
-            className="mission-glass origin-top px-6 py-8 text-left transition-[filter] duration-200 md:px-9 md:py-10"
+            className="mission-glass-dark origin-top px-6 py-8 text-left transition-[filter] duration-200 md:px-9 md:py-10"
           >
             {item.label && (
-              <span className="mission-pill mb-5 inline-flex items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-brown-700">
+              <span className="mission-pill-dark mb-5 inline-flex items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5ECDF]">
                 {item.label}
               </span>
             )}
-            <p className="text-[14px] leading-[1.75] text-brown-800/85 md:text-[15px]">
+            <p className="text-[14px] leading-[1.75] text-[#F5ECDF]/85 md:text-[15px]">
               {item.text}
             </p>
           </div>

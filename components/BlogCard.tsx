@@ -52,8 +52,8 @@ export default function BlogCard({
             {post.title}
           </h3>
           <div className="mt-auto flex items-center justify-between pt-5">
-            <span className="text-sm font-medium text-[#531B24]">Lire l'article</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#7a2f3b]/60 bg-[#531B24] text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_4px_12px_rgba(83,27,36,0.35)] transition-all duration-300 group-hover:border-[#9a6b42]/60 group-hover:bg-[#6E4A2A]">
+            <span className="text-sm font-medium text-[#400A16]">Lire l'article</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#6a1a2a]/60 bg-[#400A16] text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_4px_12px_rgba(64,10,22,0.35)] transition-all duration-300 group-hover:border-[#6b4a33]/60 group-hover:bg-[#230F08]">
               <ArrowRight size={16} />
             </span>
           </div>

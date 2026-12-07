@@ -24,7 +24,7 @@ export default async function AboutPage() {
         className="hero-video-section relative overflow-hidden bg-ink-950 bg-cover bg-center"
         style={{ backgroundImage: "url(/a-propos-salon.jpg)" }}
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.62)_0%,rgba(42,29,18,0.5)_55%,rgba(42,29,18,0.35)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,15,8,0.62)_0%,rgba(42,29,18,0.5)_55%,rgba(42,29,18,0.35)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
 
@@ -47,8 +47,8 @@ export default async function AboutPage() {
 
       {/* Notre mission — papier peint damassé bordeaux, image à gauche, cartes de verre à droite */}
       <section
-        className="relative overflow-x-clip bg-[#4a1820] pb-16 pt-20 md:pb-24 md:pt-28"
-        style={{ backgroundImage: "url(/papier-peint-bordeaux.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+        className="relative overflow-x-clip bg-[#3a0a14] pb-16 pt-20 md:pb-24 md:pt-28"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(40,10,16,0.1)_0%,rgba(30,8,12,0.45)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink-950/60 to-transparent" />
@@ -88,11 +88,11 @@ export default async function AboutPage() {
       </section>
 
       {/* Nos engagements — fond beige, valeurs en rectangles de verre qui apparaissent au défilement */}
-      <section className="relative overflow-x-clip bg-[#EFE6D6] pb-24 pt-10 md:pb-32 md:pt-16">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d8b995]/40 blur-[120px]" />
+      <section className="relative overflow-x-clip bg-[#D7C9B8] pb-24 pt-10 md:pb-32 md:pt-16">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#bfae9a]/40 blur-[120px]" />
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("about.values.eyebrow")}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#400A16]">{t("about.values.eyebrow")}</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("about.values.title")}
             </h2>
@@ -118,10 +118,10 @@ export default async function AboutPage() {
       </section>
 
       {/* Notre méthodologie — chemin doré qui se dessine au scroll, étapes en verre liquide */}
-      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#2e0d13_0%,#531B24_50%,#2e0d13_100%)] py-20 md:py-32">
-        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#a0404f]/30 blur-[120px]" />
+      <section className="relative overflow-x-clip bg-[linear-gradient(180deg,#22050b_0%,#400A16_50%,#22050b_100%)] py-20 md:py-32">
+        <div className="pointer-events-none absolute -left-32 top-1/4 h-[520px] w-[520px] rounded-full bg-[#7a1f33]/30 blur-[120px]" />
         <div className="pointer-events-none absolute -right-32 top-1/2 h-[520px] w-[520px] rounded-full bg-[#c9a27a]/15 blur-[120px]" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#7a2a38]/40 blur-[100px]" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-[360px] w-[520px] rounded-full bg-[#5a1222]/40 blur-[100px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">

@@ -28,13 +28,13 @@ export default async function ServicesPage() {
           style={{ backgroundImage: "url(/services-montagnes.jpg)" }}
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.55)_0%,rgba(42,29,18,0.45)_55%,rgba(42,29,18,0.3)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,15,8,0.55)_0%,rgba(42,29,18,0.45)_55%,rgba(42,29,18,0.3)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950/70 to-transparent" />
 
         <div className="container-xl relative flex min-h-[78svh] flex-col items-center justify-center pb-20 pt-32 text-center md:pt-36">
           <p className="eyebrow mb-5 text-[10px] animate-fade-up md:text-[11px]">{t("services.hero.eyebrow")}</p>
           <h1
-            className="mx-auto max-w-3xl text-balance font-heading text-3xl font-medium leading-[1.12] tracking-tight text-white animate-fade-up [text-shadow:0_2px_30px_rgba(29,22,15,0.45)] md:text-[2.8rem]"
+            className="mx-auto max-w-3xl text-balance font-heading text-3xl font-medium leading-[1.12] tracking-tight text-white animate-fade-up [text-shadow:0_2px_30px_rgba(35,15,8,0.45)] md:text-[2.8rem]"
             style={{ animationDelay: "80ms" }}
           >
             {t("services.hero.title")}
@@ -43,8 +43,8 @@ export default async function ServicesPage() {
       </section>
 
       {/* Texte de présentation : il s'écrit au fil du défilement */}
-      <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
+      <section className="relative overflow-hidden bg-[#D7C9B8] py-20 md:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6DCCF] blur-[100px]" />
         <div className="container-xl relative mx-auto max-w-4xl text-center">
           <ScrollWords
             text={t("services.hero.text")}

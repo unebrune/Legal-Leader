@@ -8,15 +8,15 @@ module.exports = {
     extend: {
       colors: {
         ink: {
-          950: "#1d160f", // nav bar
+          950: "#230F08", // nav bar
           900: "#d1beaf",
           800: "#ac9888",
           700: "#d3c0ae",
         },
         brown: {
           950: "#a18c79",
-          900: "#2A1D12",
-          800: "#3B2A19",
+          900: "#230F08",
+          800: "#2E150C",
           700: "#4E3A22",
           600: "#63492B",
           500: "#7A5A36",
@@ -46,7 +46,7 @@ module.exports = {
         "gold-glow":
           "radial-gradient(60% 60% at 50% 40%, rgba(228, 196, 138, 0.18) 0%, rgba(236, 216, 178, 0) 70%)",
         "hero-gradient":
-          "linear-gradient(160deg, #1B140E 0%, #695746 45%, #c5b3a3 100%)",
+          "linear-gradient(160deg, #1a0a05 0%, #4a2e22 45%, #D7C9B8 100%)",
         noise: "url('/noise.svg')",
       },
       boxShadow: {

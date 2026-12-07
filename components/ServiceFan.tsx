@@ -71,12 +71,12 @@ function CardContent({ service, active }: { service: FanService; active: boolean
   return (
     <>
       <div className="relative my-auto flex flex-col items-center text-center">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#531B24]">Expertise</p>
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#400A16]">Expertise</p>
         <h3 className="font-heading text-xl font-medium leading-tight tracking-tight text-ink-950">
           {service.title}
         </h3>
         <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-brown-800/75">{service.summary}</p>
-        <span className="mt-6 inline-flex items-center rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-5 py-2 text-xs font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_16px_-6px_rgba(83,27,36,0.55)] transition-all duration-300 group-hover:border-[#9a6b42]/60 group-hover:bg-[#6E4A2A] group-hover:shadow-[inset_0_1px_0_rgba(255,236,210,0.3),0_8px_20px_-6px_rgba(110,74,42,0.6)]">
+        <span className="mt-6 inline-flex items-center rounded-full border border-[#6a1a2a]/60 bg-[#400A16] px-5 py-2 text-xs font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_16px_-6px_rgba(64,10,22,0.55)] transition-all duration-300 group-hover:border-[#6b4a33]/60 group-hover:bg-[#230F08] group-hover:shadow-[inset_0_1px_0_rgba(255,236,210,0.3),0_8px_20px_-6px_rgba(35,15,8,0.6)]">
           Découvrir
         </span>
       </div>

@@ -27,11 +27,11 @@ export default async function HomePage() {
         {/* Photo de fond : léger zoom puis retour, en boucle */}
         <div
           className="hero-zoom absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/hero-hemicycle.jpg)" }}
+          style={{ backgroundImage: "url(/hero-senat.jpg)" }}
           aria-hidden="true"
         />
         {/* Voile brun pour garder le texte lisible sur la vidéo claire */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(29,22,15,0.82)_0%,rgba(42,29,18,0.7)_45%,rgba(42,29,18,0.5)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,15,8,0.82)_0%,rgba(42,29,18,0.7)_45%,rgba(42,29,18,0.5)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.04]" />
 
@@ -55,7 +55,7 @@ export default async function HomePage() {
             className="mt-8 flex flex-col items-center justify-center gap-2.5 animate-fade-up sm:flex-row"
             style={{ animationDelay: "240ms" }}
           >
-            <Link href="/contact#devis" className="inline-flex items-center justify-center rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-6 py-3 text-[13px] font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]">
+            <Link href="/contact#devis" className="inline-flex items-center justify-center rounded-full border border-[#6a1a2a]/60 bg-[#400A16] px-6 py-3 text-[13px] font-medium tracking-wide text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#6b4a33]/60 hover:bg-[#230F08]">
               Demander un devis
             </Link>
             <Link href="/contact" className="glass-pill !px-6 !py-3 !text-[13px]">
@@ -87,20 +87,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Intro — texte centré qui s'écrit au défilement, fond beige */}
-      <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f8efe0] blur-[100px]" />
+      {/* Intro — texte centré qui s'écrit au défilement, fond papier peint bordeaux */}
+      <section
+        className="relative overflow-hidden bg-[#3a0a14] py-20 md:py-28"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,4,10,0.55)_0%,rgba(30,4,10,0.25)_55%,rgba(20,3,8,0.5)_100%)]" />
         <div className="container-xl relative mx-auto max-w-4xl text-center">
           <Reveal>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("home.intro.eyebrow")}</p>
-            <h2 className="mx-auto max-w-2xl text-balance font-heading text-2xl font-medium tracking-tight text-brown-700 md:text-3xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">{t("home.intro.eyebrow")}</p>
+            <h2 className="mx-auto max-w-2xl text-balance font-heading text-2xl font-medium tracking-tight text-[#F5ECDF]/80 md:text-3xl">
               {t("home.intro.title")}
             </h2>
           </Reveal>
           <ScrollWords
             text={t("home.intro.text")}
             className="mx-auto mt-8 max-w-3xl space-y-6 md:mt-10 md:space-y-7"
-            paragraphClassName="text-balance font-heading text-lg font-medium leading-[1.45] tracking-tight text-ink-950 md:text-[1.55rem] md:leading-[1.4]"
+            paragraphClassName="text-balance font-heading text-lg font-medium leading-[1.45] tracking-tight text-[#F5ECDF] md:text-[1.55rem] md:leading-[1.4]"
           />
         </div>
       </section>
@@ -116,24 +119,24 @@ export default async function HomePage() {
       </section>
 
       {/* Services overview — éventail de cartes en verre sur fond beige */}
-      <section className="relative overflow-hidden bg-[#EFE6D6] py-20 md:py-28">
-        <div className="pointer-events-none absolute -left-40 top-24 h-[520px] w-[520px] rounded-full bg-[#d8b995]/45 blur-[110px]" />
+      <section className="relative overflow-hidden bg-[#D7C9B8] py-20 md:py-28">
+        <div className="pointer-events-none absolute -left-40 top-24 h-[520px] w-[520px] rounded-full bg-[#bfae9a]/45 blur-[110px]" />
         <div className="pointer-events-none absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[#a18c79]/35 blur-[110px]" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-[#f8efe0] blur-[90px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-[#E6DCCF] blur-[90px]" />
 
         {/* Marteau de juge, fixe en haut à droite : seul son geste suit le défilement */}
         <Gavel className="pointer-events-none absolute right-[3%] top-10 hidden h-[200px] w-[255px] lg:block xl:right-[6%] xl:top-12 xl:h-[240px] xl:w-[305px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">{t("home.expertise.eyebrow")}</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#400A16]">{t("home.expertise.eyebrow")}</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               {t("home.expertise.title")}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-brown-800/70">{t("home.expertise.text")}</p>
             <Link
               href="/services"
-              className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-5 py-2.5 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_16px_-6px_rgba(83,27,36,0.55)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]"
+              className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#6a1a2a]/60 bg-[#400A16] px-5 py-2.5 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_6px_16px_-6px_rgba(64,10,22,0.55)] transition-all duration-300 hover:border-[#6b4a33]/60 hover:bg-[#230F08]"
             >
               Voir tous les services
               <ArrowRight size={15} />
@@ -151,7 +154,7 @@ export default async function HomePage() {
       {/* Values — photo « coincée » derrière (effet parallaxe) et bulles en verre */}
       <section className="parallax-section relative overflow-hidden py-24 md:py-32">
         <div className="parallax-bg" style={{ backgroundImage: "url(/bureau-cabinet.jpg)" }} aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(29,22,15,0.9)_0%,rgba(29,22,15,0.7)_45%,rgba(29,22,15,0.45)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(35,15,8,0.9)_0%,rgba(35,15,8,0.7)_45%,rgba(35,15,8,0.45)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink-950/70 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-950 to-transparent" />
 
@@ -182,13 +185,13 @@ export default async function HomePage() {
       </section>
 
       {/* Testimonials — avis qui défilent en cartes de verre sur fond beige */}
-      <section className="relative overflow-hidden bg-[#EFE6D6] pb-8 pt-20 md:pb-12 md:pt-28">
-        <div className="pointer-events-none absolute -right-40 -top-20 h-[480px] w-[480px] rounded-full bg-[#d8b995]/45 blur-[110px]" />
+      <section className="relative overflow-hidden bg-[#D7C9B8] pb-8 pt-20 md:pb-12 md:pt-28">
+        <div className="pointer-events-none absolute -right-40 -top-20 h-[480px] w-[480px] rounded-full bg-[#bfae9a]/45 blur-[110px]" />
         <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#a18c79]/30 blur-[110px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#531B24]">Ils nous font confiance</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#400A16]">Ils nous font confiance</p>
             <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               La parole à nos clients
             </h2>
@@ -201,7 +204,7 @@ export default async function HomePage() {
 
       {/* Blog preview — cartes beige en verre, centrées, façon vitrine */}
       <section className="relative overflow-hidden py-20 md:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#d8b995]/[0.12] blur-[120px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#bfae9a]/[0.12] blur-[120px]" />
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow mb-4">{t("home.blog.eyebrow")}</p>
@@ -217,7 +220,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#7a2f3b]/60 bg-[#531B24] px-6 py-3 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#9a6b42]/60 hover:bg-[#6E4A2A]">
+            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#6a1a2a]/60 bg-[#400A16] px-6 py-3 text-sm font-medium text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_8px_22px_-8px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#6b4a33]/60 hover:bg-[#230F08]">
               Voir toutes les actualités
               <ArrowRight size={15} />
             </Link>

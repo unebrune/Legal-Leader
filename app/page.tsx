@@ -162,7 +162,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow={t("home.values.eyebrow")}
             title={t("home.values.title")}
-            titleClassName="text-[#B4566A]"
+            titleClassName="text-[#D7C9B8]"
             description={t("home.values.text")}
           />
           <div className="grid gap-4 sm:grid-cols-2">
@@ -208,7 +208,7 @@ export default async function HomePage() {
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow mb-4">{t("home.blog.eyebrow")}</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#B4566A] md:text-5xl">
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#D7C9B8] md:text-5xl">
               {t("home.blog.title")}
             </h2>
           </Reveal>

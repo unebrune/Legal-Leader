@@ -350,6 +350,77 @@ select:focus-visible {
     box-shadow: inset 0 1px 0 rgba(255, 235, 238, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
   }
 
+  /* ---- Livre de juriste (À propos – Notre mission) ---- */
+  .font-book { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+  .book-stage { perspective: 2400px; }
+  .book { transform-style: preserve-3d; }
+  .book-cover {
+    border-radius: 10px 10px 10px 10px;
+    background:
+      radial-gradient(120% 90% at 30% 20%, rgba(255, 210, 215, 0.12), rgba(0, 0, 0, 0) 60%),
+      repeating-radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.06) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+      linear-gradient(135deg, #5a1222 0%, #400A16 45%, #2a050d 100%);
+    box-shadow:
+      inset 0 0 0 3px rgba(0, 0, 0, 0.25),
+      inset 0 0 0 7px rgba(201, 162, 106, 0.35),
+      inset 0 0 0 8px rgba(0, 0, 0, 0.3),
+      0 50px 90px -30px rgba(0, 0, 0, 0.85),
+      0 18px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 4.5%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 200, 205, 0.08) 50%, rgba(0, 0, 0, 0.45));
+  }
+  /* tranches de pages empilées sur les côtés et en bas */
+  .book-edges {
+    border-radius: 3px;
+    box-shadow:
+      -2px 2px 0 #e9dfcc, -4px 4px 0 #d9ccb4, -6px 6px 0 #ebe1cf, -8px 8px 0 #d6c8af,
+      2px 2px 0 #e9dfcc, 4px 4px 0 #d9ccb4, 6px 6px 0 #ebe1cf, 8px 8px 0 #d6c8af;
+  }
+  .book-paper {
+    position: relative;
+    background-color: #f2e8d5;
+    background-image:
+      url("/noise.svg"),
+      radial-gradient(130% 110% at 50% 45%, rgba(255, 252, 244, 0.9) 0%, rgba(242, 232, 213, 0) 60%),
+      linear-gradient(180deg, #f6eedd 0%, #efe3cb 100%);
+    background-blend-mode: multiply, normal, normal;
+    box-shadow: inset 0 0 40px rgba(120, 90, 50, 0.18);
+  }
+  .book-paper-left { border-radius: 4px 0 0 4px; background-image: url("/noise.svg"), linear-gradient(90deg, rgba(120, 90, 50, 0.12) 0%, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 80%, rgba(90, 60, 30, 0.22) 100%), linear-gradient(180deg, #f6eedd 0%, #efe3cb 100%); }
+  .book-paper-right { border-radius: 0 4px 4px 0; background-image: url("/noise.svg"), linear-gradient(270deg, rgba(120, 90, 50, 0.12) 0%, rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 80%, rgba(90, 60, 30, 0.22) 100%), linear-gradient(180deg, #f6eedd 0%, #efe3cb 100%); }
+  .book-leaf {
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .book-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .book-face-back { transform: rotateY(180deg); }
+  .book-gutter {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(70, 45, 20, 0.18) 30%, rgba(40, 22, 10, 0.42) 50%, rgba(70, 45, 20, 0.18) 70%, rgba(0, 0, 0, 0) 100%);
+  }
+  .book-ribbon {
+    background: linear-gradient(90deg, #8a6a2e, #d9b46a 45%, #a8803a);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+  .book-ink span { transition: opacity 0.25s ease, filter 0.25s ease; }
+  .book-dropcap {
+    float: left;
+    font-size: 3.1em;
+    line-height: 0.85;
+    padding: 0.08em 0.1em 0 0;
+    color: #400A16;
+  }
+
   /* ---- Méthodologie : verre liquide + chemin ---- */
   .liquid-glass {
     --rx: 0deg; --ry: 0deg; --mx: 30%; --my: 0%;

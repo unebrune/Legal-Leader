@@ -4,7 +4,7 @@ import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import RichText from "@/components/RichText";
 import { getContent, toParagraphs } from "@/lib/content";
-import MissionStack from "@/components/MissionStack";
+import JuristBook from "@/components/JuristBook";
 import MethodPath from "@/components/MethodPath";
 
 export const metadata: Metadata = {
@@ -61,14 +61,14 @@ export default async function AboutPage() {
             </h2>
           </Reveal>
 
-          <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-12">
             {/* Image du bureau, sans bordure, en zoom lent continu — reste visible pendant le défilement */}
-            <div className="lg:sticky lg:top-28">
-              <div className="relative mx-auto max-w-md overflow-hidden rounded-[30px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
+            <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:pt-16">
+              <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[30px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]">
                 <img
                   src="/mission-bureau.jpg"
                   alt="Bureau du cabinet LegalLeader"
-                  className="hero-zoom aspect-[4/5] w-full object-cover"
+                  className="hero-zoom aspect-[4/5] w-full object-cover lg:max-h-[68vh]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(29,10,14,0.45),transparent_45%)]" />
                 <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/40 bg-white/15 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_20px_-8px_rgba(0,0,0,0.5)] backdrop-blur-md">
@@ -77,8 +77,9 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            <MissionStack
-              items={toParagraphs(t("about.mission.text")).map((text, i) => ({
+            {/* Livre de juriste : la plume écrit chaque chapitre, puis la page se tourne */}
+            <JuristBook
+              chapters={toParagraphs(t("about.mission.text")).map((text, i) => ({
                 label: ["Nos domaines d'intervention", "Notre équipe", "La relation client", "Notre ambition"][i] ?? "",
                 text,
               }))}

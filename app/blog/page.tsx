@@ -16,14 +16,22 @@ export default async function BlogPage() {
   const [t, posts] = await Promise.all([getContent(), getPosts()]);
   return (
     <>
-      <section className="relative overflow-hidden bg-hero-gradient section-pad">
-        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
-        <div className="container-xl relative">
-          <p className="eyebrow mb-5">{t("blog.hero.eyebrow")}</p>
-          <h1 className="max-w-2xl text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
+      {/* Header : balance et maillet en fond, texte centré */}
+      <section className="relative flex min-h-[72vh] items-center overflow-hidden bg-ink-950 pb-20 pt-36 md:pb-28 md:pt-40">
+        <div
+          className="hero-zoom absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/actus-balance-maillet.jpg)" }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,8,4,0.7)_0%,rgba(20,8,4,0.45)_55%,rgba(20,8,4,0.3)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-ink-950" />
+
+        <div className="container-xl relative mx-auto flex max-w-3xl flex-col items-center text-center">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">{t("blog.hero.eyebrow")}</p>
+          <h1 className="text-balance font-heading text-4xl font-medium tracking-tight text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.5)] md:text-6xl">
             {t("blog.hero.title")}
           </h1>
-          <div className="mt-6 max-w-xl space-y-5 text-balance text-lg leading-relaxed text-beige-100/65">
+          <div className="mx-auto mt-6 max-w-2xl space-y-5 text-balance text-lg leading-relaxed text-[#F5ECDF]/85">
             <RichText text={t("blog.hero.text")} />
           </div>
         </div>

@@ -184,14 +184,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials — avis qui défilent en cartes bordeaux sur fond noir */}
-      <section className="relative overflow-hidden bg-[#0a0807] pb-8 pt-20 md:pb-12 md:pt-28">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#400A16]/25 blur-[140px]" />
+      {/* Testimonials — avis qui défilent en cartes bordeaux sur fond beige */}
+      <section className="relative overflow-hidden bg-[#D7C9B8] pb-8 pt-20 md:pb-12 md:pt-28">
+        <div className="pointer-events-none absolute -right-40 -top-20 h-[480px] w-[480px] rounded-full bg-[#bfae9a]/45 blur-[110px]" />
+        <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-[#a18c79]/30 blur-[110px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#D7C9B8]">Ils nous font confiance</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-white md:text-4xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#400A16]">Ils nous font confiance</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-ink-950 md:text-4xl">
               La parole à nos clients
             </h2>
           </Reveal>
@@ -201,8 +202,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Blog preview — cartes beige en verre, centrées, façon vitrine */}
-      <section className="relative overflow-hidden py-20 md:py-28">
+      {/* Blog preview — bloc marron aux angles arrondis, posé sur le beige */}
+      <div className="bg-[#D7C9B8]">
+      <section className="relative overflow-hidden rounded-[40px] bg-ink-950 py-20 md:rounded-[64px] md:py-28">
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#bfae9a]/[0.12] blur-[120px]" />
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -226,6 +228,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
       <CTASection />
     </>

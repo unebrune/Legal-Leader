@@ -65,7 +65,6 @@ export default async function AdminDashboard() {
     <div className="mx-auto max-w-6xl space-y-6">
       {/* Bandeau d'accueil */}
       <section className="admin-card admin-rise overflow-hidden p-7 md:p-9">
-        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(215,201,184,0.35),rgba(64,10,22,0.2)_55%,transparent_70%)]" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D7C9B8]/80">{today}</p>
@@ -106,7 +105,6 @@ export default async function AdminDashboard() {
             className="admin-card admin-stat admin-rise group p-4 md:p-6"
             style={{ ["--delay" as string]: `${0.08 * (i + 1)}s` }}
           >
-            <span className="admin-stat-orb" aria-hidden />
             <div className="relative flex items-center justify-between">
               <span className="admin-icon">
                 <s.icon size={18} />

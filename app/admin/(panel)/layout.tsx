@@ -14,7 +14,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   const { supabase, user } = await requireAdmin();
   const [{ count }, { count: unread }] = await Promise.all([
     supabase.from("quote_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
-    supabase.from("messages").select("id", { count: "exact", head: true }).eq("sender_type", "client").eq("read_by_admin", false),
+    supabase.from("ec_messages").select("id", { count: "exact", head: true }).eq("sender_type", "client").eq("read_by_admin", false),
   ]);
 
   return (

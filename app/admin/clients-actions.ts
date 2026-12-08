@@ -60,7 +60,7 @@ export async function createClientAccount(_prev: ClientResult | null, formData: 
 
   const clientId = created.user.id;
   const { error: insertError } = await supabase
-    .from("clients")
+    .from("ec_clients")
     .insert({ id: clientId, full_name: fullName, email, company, phone });
 
   if (insertError) {
@@ -69,7 +69,7 @@ export async function createClientAccount(_prev: ClientResult | null, formData: 
   }
 
   if (dossierTitle) {
-    await supabase.from("dossiers").insert({ client_id: clientId, title: dossierTitle, service_type: serviceType });
+    await supabase.from("ec_dossiers").insert({ client_id: clientId, title: dossierTitle, service_type: serviceType });
   }
 
   const inviteError = await sendPasswordSetupEmail(email);
@@ -83,7 +83,7 @@ export async function createClientAccount(_prev: ClientResult | null, formData: 
 export async function resendInvitation(_prev: ClientResult | null, formData: FormData): Promise<ClientResult> {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id") || "");
-  const { data: client } = await supabase.from("clients").select("email, full_name").eq("id", id).single();
+  const { data: client } = await supabase.from("ec_clients").select("email, full_name").eq("id", id).single();
   if (!client) return { ok: false, message: "Client introuvable." };
 
   const err = await sendPasswordSetupEmail(client.email);
@@ -104,7 +104,7 @@ export async function updateClient(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id"));
   await supabase
-    .from("clients")
+    .from("ec_clients")
     .update({
       full_name: String(formData.get("full_name") || "").trim(),
       company: String(formData.get("company") || "").trim() || null,
@@ -120,7 +120,7 @@ export async function deleteClient(formData: FormData) {
   const id = String(formData.get("id"));
 
   // fichiers du client
-  const { data: docs } = await supabase.from("documents").select("storage_path, dossiers!inner(client_id)").eq("dossiers.client_id", id);
+  const { data: docs } = await supabase.from("ec_documents").select("storage_path, ec_dossiers!inner(client_id)").eq("ec_dossiers.client_id", id);
   const paths = (docs ?? []).map((d: { storage_path: string }) => d.storage_path);
   if (paths.length) await supabase.storage.from("client-documents").remove(paths);
 
@@ -128,7 +128,7 @@ export async function deleteClient(formData: FormData) {
   if (service) {
     await service.auth.admin.deleteUser(id); // supprime aussi la fiche client et ses dossiers (cascade)
   } else {
-    await supabase.from("clients").delete().eq("id", id);
+    await supabase.from("ec_clients").delete().eq("id", id);
   }
   revalidatePath("/admin/clients");
   redirect("/admin/clients?supprime=1");
@@ -142,7 +142,7 @@ export async function createDossier(formData: FormData) {
   const title = String(formData.get("title") || "").trim();
   if (!title) return;
   const { data } = await supabase
-    .from("dossiers")
+    .from("ec_dossiers")
     .insert({
       client_id: clientId,
       title,
@@ -164,7 +164,7 @@ export async function updateDossier(formData: FormData) {
   if (formData.has("title")) patch.title = String(formData.get("title") || "").trim() || "Dossier";
   if (formData.has("service_type")) patch.service_type = String(formData.get("service_type") || "").trim() || null;
   if (formData.has("description")) patch.description = String(formData.get("description") || "").trim() || null;
-  await supabase.from("dossiers").update(patch).eq("id", id);
+  await supabase.from("ec_dossiers").update(patch).eq("id", id);
   revalidatePath(`/admin/dossiers/${id}`);
 }
 
@@ -172,10 +172,10 @@ export async function deleteDossier(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id"));
   const clientId = String(formData.get("client_id"));
-  const { data: docs } = await supabase.from("documents").select("storage_path").eq("dossier_id", id);
+  const { data: docs } = await supabase.from("ec_documents").select("storage_path").eq("dossier_id", id);
   const paths = (docs ?? []).map((d) => d.storage_path);
   if (paths.length) await supabase.storage.from("client-documents").remove(paths);
-  await supabase.from("dossiers").delete().eq("id", id);
+  await supabase.from("ec_dossiers").delete().eq("id", id);
   revalidatePath(`/admin/clients/${clientId}`);
   redirect(`/admin/clients/${clientId}`);
 }
@@ -187,14 +187,14 @@ export async function sendCabinetMessage(formData: FormData) {
   const dossierId = String(formData.get("dossier_id"));
   const content = String(formData.get("content") || "").trim();
   if (!content) return;
-  await supabase.from("messages").insert({ dossier_id: dossierId, user_id: user.id, sender_type: "cabinet", content });
-  await supabase.from("dossiers").update({ updated_at: new Date().toISOString() }).eq("id", dossierId);
+  await supabase.from("ec_messages").insert({ dossier_id: dossierId, user_id: user.id, sender_type: "cabinet", content });
+  await supabase.from("ec_dossiers").update({ updated_at: new Date().toISOString() }).eq("id", dossierId);
   revalidatePath(`/admin/dossiers/${dossierId}`);
 }
 
 export async function registerCabinetDocument(dossierId: string, fileName: string, storagePath: string) {
   const { supabase, user } = await requireAdmin();
-  const { error } = await supabase.from("documents").insert({
+  const { error } = await supabase.from("ec_documents").insert({
     dossier_id: dossierId,
     user_id: user.id,
     file_name: fileName,
@@ -209,8 +209,8 @@ export async function deleteDocument(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id"));
   const dossierId = String(formData.get("dossier_id"));
-  const { data: doc } = await supabase.from("documents").select("storage_path").eq("id", id).single();
+  const { data: doc } = await supabase.from("ec_documents").select("storage_path").eq("id", id).single();
   if (doc) await supabase.storage.from("client-documents").remove([doc.storage_path]);
-  await supabase.from("documents").delete().eq("id", id);
+  await supabase.from("ec_documents").delete().eq("id", id);
   revalidatePath(`/admin/dossiers/${dossierId}`);
 }

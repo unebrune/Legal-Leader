@@ -17,7 +17,7 @@ export default async function DossierDetailPage({ params }: { params: { id: stri
   if (!user) redirect("/espace-client");
 
   const { data: dossier } = await supabase
-    .from("dossiers")
+    .from("ec_dossiers")
     .select("*")
     .eq("id", params.id)
     .eq("client_id", user.id)
@@ -25,12 +25,12 @@ export default async function DossierDetailPage({ params }: { params: { id: stri
   if (!dossier) notFound();
 
   const [{ data: documents }, { data: messages }] = await Promise.all([
-    supabase.from("documents").select("id, file_name, storage_path, uploaded_by, created_at").eq("dossier_id", dossier.id).order("created_at", { ascending: false }),
-    supabase.from("messages").select("id, content, sender_type, created_at").eq("dossier_id", dossier.id).order("created_at", { ascending: true }),
+    supabase.from("ec_documents").select("id, file_name, storage_path, uploaded_by, created_at").eq("dossier_id", dossier.id).order("created_at", { ascending: false }),
+    supabase.from("ec_messages").select("id, content, sender_type, created_at").eq("dossier_id", dossier.id).order("created_at", { ascending: true }),
   ]);
 
   // les messages du cabinet sont désormais lus
-  await supabase.from("messages").update({ read_by_client: true }).eq("dossier_id", dossier.id).eq("sender_type", "cabinet").eq("read_by_client", false);
+  await supabase.from("ec_messages").update({ read_by_client: true }).eq("dossier_id", dossier.id).eq("sender_type", "cabinet").eq("read_by_client", false);
 
   const s = dossierStatus(dossier.status);
 

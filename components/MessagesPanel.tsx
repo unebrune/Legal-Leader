@@ -39,11 +39,11 @@ export default function MessagesPanel({
     const supabase = createClient();
     const channel = supabase
       .channel(`msgs-${dossierId}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `dossier_id=eq.${dossierId}` }, (payload) => {
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_messages", filter: `dossier_id=eq.${dossierId}` }, (payload) => {
         const m = payload.new as Message;
         setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
         if (m.sender_type === "cabinet") {
-          supabase.from("messages").update({ read_by_client: true }).eq("id", m.id).then(() => {});
+          supabase.from("ec_messages").update({ read_by_client: true }).eq("id", m.id).then(() => {});
         }
       })
       .subscribe();
@@ -60,7 +60,7 @@ export default function MessagesPanel({
     setError("");
     const supabase = createClient();
     const { data, error } = await supabase
-      .from("messages")
+      .from("ec_messages")
       .insert({ dossier_id: dossierId, user_id: userId, sender_type: "client", content: text })
       .select("id, content, sender_type, created_at")
       .single();

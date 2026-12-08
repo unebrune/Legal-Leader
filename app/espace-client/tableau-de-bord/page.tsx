@@ -16,10 +16,10 @@ export default async function TableauDeBordPage() {
   if (!user) redirect("/espace-client");
 
   const [{ data: client }, { data: dossiers }] = await Promise.all([
-    supabase.from("clients").select("full_name").eq("id", user.id).maybeSingle(),
+    supabase.from("ec_clients").select("full_name").eq("id", user.id).maybeSingle(),
     supabase
-      .from("dossiers")
-      .select("id, title, service_type, status, created_at, updated_at, messages(id, sender_type, read_by_client)")
+      .from("ec_dossiers")
+      .select("id, title, service_type, status, created_at, updated_at, ec_messages(id, sender_type, read_by_client)")
       .eq("client_id", user.id)
       .order("updated_at", { ascending: false }),
   ]);
@@ -60,7 +60,7 @@ export default async function TableauDeBordPage() {
               <DossierCard
                 key={d.id}
                 dossier={d}
-                unread={(d.messages ?? []).filter((m: { sender_type: string; read_by_client: boolean }) => m.sender_type === "cabinet" && !m.read_by_client).length}
+                unread={(d.ec_messages ?? []).filter((m: { sender_type: string; read_by_client: boolean }) => m.sender_type === "cabinet" && !m.read_by_client).length}
               />
             ))}
           </div>

@@ -11,8 +11,8 @@ export default async function ClientsPage({ searchParams }: { searchParams: { q?
   const q = (searchParams.q ?? "").replace(/[,()%*]/g, " ").trim();
 
   let query = supabase
-    .from("clients")
-    .select("id, full_name, email, company, created_at, dossiers(id, status, messages(id, sender_type, read_by_admin))")
+    .from("ec_clients")
+    .select("id, full_name, email, company, created_at, ec_dossiers(id, status, ec_messages(id, sender_type, read_by_admin))")
     .order("created_at", { ascending: false });
   if (q) query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%,company.ilike.%${q}%`);
   const { data: clients, error } = await query;
@@ -50,8 +50,8 @@ export default async function ClientsPage({ searchParams }: { searchParams: { q?
       ) : (
         <ul className="mt-6 space-y-3">
           {clients.map((c) => {
-            const dossiers = (c.dossiers ?? []) as { id: string; status: string; messages: { sender_type: string; read_by_admin: boolean }[] }[];
-            const unread = dossiers.reduce((n, d) => n + (d.messages ?? []).filter((m) => m.sender_type === "client" && !m.read_by_admin).length, 0);
+            const dossiers = (c.ec_dossiers ?? []) as { id: string; status: string; ec_messages: { sender_type: string; read_by_admin: boolean }[] }[];
+            const unread = dossiers.reduce((n, d) => n + (d.ec_messages ?? []).filter((m) => m.sender_type === "client" && !m.read_by_admin).length, 0);
             const active = dossiers.filter((d) => d.status !== "termine").length;
             return (
               <li key={c.id}>

@@ -11,8 +11,8 @@ export default function LiveRefresh({ dossierId }: { dossierId: string }) {
     const supabase = createClient();
     const channel = supabase
       .channel(`admin-dossier-${dossierId}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "documents", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_messages", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_documents", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
       .subscribe();
     const t = setInterval(() => router.refresh(), 60000);
     return () => {

@@ -33,7 +33,7 @@ export default function DocumentsPanel({
     const supabase = createClient();
     const channel = supabase
       .channel(`docs-${dossierId}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "documents", filter: `dossier_id=eq.${dossierId}` }, (payload) => {
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_documents", filter: `dossier_id=eq.${dossierId}` }, (payload) => {
         const doc = payload.new as Document;
         setDocuments((prev) => (prev.some((d) => d.id === doc.id) ? prev : [doc, ...prev]));
       })
@@ -62,7 +62,7 @@ export default function DocumentsPanel({
         continue;
       }
       const { data, error: insertError } = await supabase
-        .from("documents")
+        .from("ec_documents")
         .insert({ dossier_id: dossierId, user_id: userId, file_name: file.name, storage_path: path, uploaded_by: "client" })
         .select("id, file_name, storage_path, uploaded_by, created_at")
         .single();

@@ -11,12 +11,12 @@ import ResendInviteForm from "@/components/admin/ResendInviteForm";
 
 export default async function ClientPage({ params }: { params: { id: string } }) {
   const { supabase } = await requireAdmin();
-  const { data: c } = await supabase.from("clients").select("*").eq("id", params.id).single();
+  const { data: c } = await supabase.from("ec_clients").select("*").eq("id", params.id).single();
   if (!c) notFound();
 
   const { data: dossiers } = await supabase
-    .from("dossiers")
-    .select("id, title, service_type, status, updated_at, documents(id), messages(id, sender_type, read_by_admin)")
+    .from("ec_dossiers")
+    .select("id, title, service_type, status, updated_at, ec_documents(id), ec_messages(id, sender_type, read_by_admin)")
     .eq("client_id", c.id)
     .order("updated_at", { ascending: false });
 
@@ -47,14 +47,14 @@ export default async function ClientPage({ params }: { params: { id: string } })
               <ul className="mt-4 space-y-2">
                 {dossiers.map((d) => {
                   const s = dossierStatus(d.status);
-                  const unread = (d.messages ?? []).filter((m: { sender_type: string; read_by_admin: boolean }) => m.sender_type === "client" && !m.read_by_admin).length;
+                  const unread = (d.ec_messages ?? []).filter((m: { sender_type: string; read_by_admin: boolean }) => m.sender_type === "client" && !m.read_by_admin).length;
                   return (
                     <li key={d.id}>
                       <Link href={`/admin/dossiers/${d.id}`} className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-black/10 px-4 py-3 transition-colors hover:bg-white/[0.06]">
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium text-white">{d.title}</p>
                           <p className="truncate text-xs text-[#D7C9B8]/60">
-                            {d.service_type || "Sans prestation"} · <FileText size={11} className="inline" /> {(d.documents ?? []).length}
+                            {d.service_type || "Sans prestation"} · <FileText size={11} className="inline" /> {(d.ec_documents ?? []).length}
                           </p>
                         </div>
                         {unread > 0 && (

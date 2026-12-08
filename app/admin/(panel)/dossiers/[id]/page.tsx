@@ -16,18 +16,18 @@ function when(iso: string) {
 
 export default async function AdminDossierPage({ params }: { params: { id: string } }) {
   const { supabase } = await requireAdmin();
-  const { data: d } = await supabase.from("dossiers").select("*, clients(id, full_name, email)").eq("id", params.id).single();
+  const { data: d } = await supabase.from("ec_dossiers").select("*, ec_clients(id, full_name, email)").eq("id", params.id).single();
   if (!d) notFound();
-  const client = d.clients as { id: string; full_name: string; email: string };
+  const client = d.ec_clients as { id: string; full_name: string; email: string };
 
   const [{ data: documents }, { data: messages }] = await Promise.all([
-    supabase.from("documents").select("*").eq("dossier_id", d.id).order("created_at", { ascending: false }),
-    supabase.from("messages").select("*").eq("dossier_id", d.id).order("created_at", { ascending: true }),
+    supabase.from("ec_documents").select("*").eq("dossier_id", d.id).order("created_at", { ascending: false }),
+    supabase.from("ec_messages").select("*").eq("dossier_id", d.id).order("created_at", { ascending: true }),
   ]);
 
   // marquer les messages du client comme lus
   if ((messages ?? []).some((m) => m.sender_type === "client" && !m.read_by_admin)) {
-    await supabase.from("messages").update({ read_by_admin: true }).eq("dossier_id", d.id).eq("sender_type", "client").eq("read_by_admin", false);
+    await supabase.from("ec_messages").update({ read_by_admin: true }).eq("dossier_id", d.id).eq("sender_type", "client").eq("read_by_admin", false);
   }
 
   const paths = (documents ?? []).map((doc) => doc.storage_path);

@@ -55,15 +55,18 @@ export default function EspaceClientPage() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-hero-gradient section-pad min-h-[80vh]">
-      <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
+    <section
+      className="relative flex min-h-[88vh] items-center overflow-hidden bg-[#3a0a14] pb-24 pt-36 md:pb-28 md:pt-40"
+      style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(64,10,22,0.35)_0%,rgba(30,4,10,0.78)_75%)]" />
       <div className="container-xl relative grid gap-16 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="eyebrow mb-5">Espace client sécurisé</p>
-          <h1 className="max-w-lg text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#E9C9B0]">Espace client sécurisé</p>
+          <h1 className="max-w-lg text-balance font-heading text-4xl font-medium tracking-tight text-white [text-shadow:0_2px_20px_rgba(0,0,0,0.5)] md:text-5xl">
             Vos dossiers, documents et échanges, centralisés
           </h1>
-          <p className="mt-6 max-w-md text-balance text-base leading-relaxed text-beige-100/65">
+          <p className="mt-6 max-w-md text-balance text-base leading-relaxed text-[#F5ECDF]/80">
             Connectez-vous pour suivre l'avancement de vos démarches, déposer
             vos documents en toute confidentialité et échanger directement
             avec votre juriste dédié.
@@ -73,7 +76,7 @@ export default function EspaceClientPage() {
             <RoadmapItem
               icon={FileUp}
               title="Dépôt de documents sécurisé"
-              description="Transmission chiffrée de vos pièces juridiques, stockées via Supabase Storage."
+              description="Transmission chiffrée de vos pièces juridiques, conservées en toute confidentialité."
             />
             <RoadmapItem
               icon={ListChecks}
@@ -88,26 +91,26 @@ export default function EspaceClientPage() {
           </div>
         </div>
 
-        <div className="glass-panel p-8 md:p-10">
+        <div className="contact-panel p-8 md:p-10">
           <div className="mb-7 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/25 bg-gold-500/[0.06] text-gold-400">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#400A16]/25 bg-[#400A16] text-[#F3ECE2] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
               <Lock size={17} />
             </span>
             <div>
-              <h2 className="font-heading text-lg font-medium text-beige-50">Connexion</h2>
-              <p className="text-xs text-beige-100/50">Accès réservé à nos clients</p>
+              <h2 className="font-heading text-lg font-semibold text-ink-950">Connexion</h2>
+              <p className="text-xs text-ink-950/60">Accès réservé à nos clients</p>
             </div>
           </div>
 
           {status === "sent" ? (
-            <div className="rounded-xl border border-gold-500/25 bg-gold-500/[0.06] p-5 text-sm text-beige-100/75">
+            <div className="rounded-xl border border-[#400A16]/20 bg-[#F3ECE2] p-5 text-sm text-ink-950/80">
               Un lien de connexion sécurisé vous a été envoyé par email. Vérifiez
               votre boîte de réception.
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="email" className="mb-2 block text-xs font-medium uppercase tracking-wide text-beige-100/55">
+                <label htmlFor="email" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#400A16]/80">
                   Email
                 </label>
                 <input
@@ -116,13 +119,13 @@ export default function EspaceClientPage() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="input-field"
+                  className="contact-input"
                 />
               </div>
 
               {mode === "signin" && (
                 <div>
-                  <label htmlFor="password" className="mb-2 block text-xs font-medium uppercase tracking-wide text-beige-100/55">
+                  <label htmlFor="password" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#400A16]/80">
                     Mot de passe
                   </label>
                   <input
@@ -131,13 +134,13 @@ export default function EspaceClientPage() {
                     type="password"
                     required
                     autoComplete="current-password"
-                    className="input-field"
+                    className="contact-input"
                   />
                 </div>
               )}
 
               {status === "error" && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.06] p-4 text-sm text-red-200/80">
+                <div className="flex items-start gap-2.5 rounded-xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-800">
                   <AlertCircle size={16} className="mt-0.5 shrink-0" />
                   <p>{errorMessage}</p>
                 </div>
@@ -146,7 +149,7 @@ export default function EspaceClientPage() {
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#400A16] px-7 py-3.5 font-heading text-sm font-medium tracking-wide text-[#F5ECDF] shadow-[0_10px_25px_-10px_rgba(64,10,22,0.7),inset_0_1px_0_rgba(255,255,255,0.15)] transition-all duration-300 hover:bg-[#230F08] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "loading" ? (
                   <>
@@ -163,7 +166,7 @@ export default function EspaceClientPage() {
               <button
                 type="button"
                 onClick={() => setMode(mode === "signin" ? "magic-link" : "signin")}
-                className="link-underline w-full text-center text-xs text-beige-100/55"
+                className="w-full text-center text-xs text-[#400A16]/80 underline-offset-4 hover:underline"
               >
                 {mode === "signin"
                   ? "Se connecter sans mot de passe"
@@ -172,9 +175,9 @@ export default function EspaceClientPage() {
             </form>
           )}
 
-          <p className="mt-7 border-t border-beige-100/10 pt-5 text-center text-xs text-beige-100/45">
+          <p className="mt-7 border-t border-[#400A16]/15 pt-5 text-center text-xs text-ink-950/60">
             Pas encore client ?{" "}
-            <Link href="/contact" className="text-gold-400 hover:underline">
+            <Link href="/contact#devis" className="font-semibold text-[#400A16] hover:underline">
               Demandez un devis
             </Link>
           </p>
@@ -195,12 +198,12 @@ function RoadmapItem({
 }) {
   return (
     <div className="flex gap-3.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-beige-100/15 bg-white/[0.03] text-gold-400">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D7C9B8]/25 bg-[#D7C9B8]/10 text-[#E9DCCB]">
         <Icon size={16} strokeWidth={1.75} />
       </span>
       <div>
-        <h3 className="font-heading text-sm font-medium text-beige-50">{title}</h3>
-        <p className="mt-1 text-xs leading-relaxed text-beige-100/55">{description}</p>
+        <h3 className="font-heading text-sm font-medium text-white">{title}</h3>
+        <p className="mt-1 text-xs leading-relaxed text-[#F5ECDF]/65">{description}</p>
       </div>
     </div>
   );

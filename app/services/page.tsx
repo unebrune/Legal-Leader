@@ -7,6 +7,7 @@ import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services } from "@/lib/data/services";
 import ScrollWords from "@/components/ScrollWords";
+import MethodProgress from "@/components/MethodProgress";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -86,29 +87,32 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl">
-          <SectionHeading
-            eyebrow="Une méthode claire"
-            title="Comment nous travaillons avec vous"
-            description="Chaque mission suit un cadre simple et transparent, du premier échange à la clôture de votre dossier."
-          />
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { step: "01", title: "Diagnostic", text: "Analyse de votre besoin et recommandation juridique personnalisée." },
-              { step: "02", title: "Proposition", text: "Devis clair, délais annoncés, juriste dédié identifié." },
-              { step: "03", title: "Exécution", text: "Rédaction, formalités et suivi via votre espace client sécurisé." },
-              { step: "04", title: "Livraison", text: "Documents finalisés, notifications en temps réel, archivage sécurisé." },
-            ].map((item, i) => (
-              <Reveal key={item.step} delay={i * 90} className="glass-panel p-7">
-                <span className="font-heading text-2xl font-medium text-gold-500/70">{item.step}</span>
-                <h3 className="mt-4 font-heading text-base font-medium text-beige-50">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-beige-100/60">{item.text}</p>
-              </Reveal>
-            ))}
+      {/* Méthode — bloc marron détaché aux angles arrondis ; barre dorée qui se remplit au défilement */}
+      <div className="bg-[#D7C9B8] px-3 py-6 sm:px-5 md:px-8 md:py-10">
+        <section className="relative overflow-clip rounded-[32px] bg-ink-950 py-20 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px] md:py-24 lg:py-0">
+          <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#400A16]/25 blur-[140px]" />
+          <div className="container-xl relative">
+            <div className="mx-auto max-w-6xl">
+              <MethodProgress
+                header={
+                  <SectionHeading
+                    eyebrow="Une méthode claire"
+                    title="Comment nous travaillons avec vous"
+                    description="Chaque mission suit un cadre simple et transparent, du premier échange à la clôture de votre dossier."
+                    align="center"
+                  />
+                }
+                steps={[
+                  { title: "Diagnostic", text: "Analyse de votre besoin et recommandation juridique personnalisée." },
+                  { title: "Proposition", text: "Devis clair, délais annoncés, juriste dédié identifié." },
+                  { title: "Exécution", text: "Rédaction, formalités et suivi via votre espace client sécurisé." },
+                  { title: "Livraison", text: "Documents finalisés, notifications en temps réel, archivage sécurisé." },
+                ]}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <CTASection />
     </>

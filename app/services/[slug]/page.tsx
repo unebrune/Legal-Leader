@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import OfferingCard from "@/components/OfferingCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
@@ -108,48 +108,58 @@ export default function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl grid gap-14 md:grid-cols-2 md:gap-20">
-          <div>
-            <h2 className="font-heading text-2xl font-medium text-beige-50">
-              Notre méthodologie
-            </h2>
-            <ol className="mt-8 space-y-6">
-              {service.process.map((step, i) => (
-                <Reveal as="li" key={step} delay={i * 90} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold-500/30 font-heading text-xs font-medium text-gold-400">
-                    {i + 1}
-                  </span>
-                  <p className="pt-1 text-sm leading-relaxed text-beige-100/70">{step}</p>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
+      {/* Méthodologie + FAQ — bloc marron détaché aux angles arrondis */}
+      <div className="bg-[#D7C9B8] px-3 py-6 sm:px-5 md:px-8 md:py-10">
+        <section className="relative overflow-hidden rounded-[32px] bg-ink-950 py-16 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px] md:py-24">
+          <div className="pointer-events-none absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-[#400A16]/30 blur-[130px]" />
+          <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-[#D7C9B8]/[0.06] blur-[120px]" />
 
-          <div>
-            <h2 className="font-heading text-2xl font-medium text-beige-50">
-              Questions fréquentes
-            </h2>
-            <div className="mt-8 space-y-5">
-              {service.faq.map((item, i) => (
-                <Reveal key={item.question} delay={i * 90} className="glass-panel p-6">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-gold-500" />
-                    <div>
-                      <h3 className="font-heading text-sm font-medium text-beige-50">
-                        {item.question}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-beige-100/60">
-                        {item.answer}
-                      </p>
+          <div className="container-xl relative grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            {/* Méthodologie : frise verticale à cachets de cire */}
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">Pas à pas</p>
+              <h2 className="font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">Notre méthodologie</h2>
+              <ol className="relative mt-10">
+                <span className="absolute bottom-6 left-[25px] top-6 w-px bg-gradient-to-b from-[#D7C9B8]/70 via-[#D7C9B8]/35 to-transparent" />
+                {service.process.map((step, i) => (
+                  <Reveal as="li" key={step} delay={i * 110} className="relative flex items-center gap-6 pb-7 last:pb-0">
+                    <span className="mp-wax shrink-0 !h-[52px] !w-[52px] !text-[14px]">{["I", "II", "III", "IV", "V", "VI"][i] ?? i + 1}</span>
+                    <div className="flex-1 rounded-2xl border border-[#D7C9B8]/[0.14] bg-white/[0.03] px-5 py-4 transition-colors duration-300 hover:border-[#D7C9B8]/30 hover:bg-white/[0.05]">
+                      <p className="text-[15px] leading-relaxed text-[#F5ECDF]/85">{step}</p>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+
+            {/* FAQ : accordéon */}
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">Vos questions</p>
+              <h2 className="font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">Questions fréquentes</h2>
+              <div className="mt-10 space-y-4">
+                {service.faq.map((item, i) => (
+                  <Reveal key={item.question} delay={i * 110}>
+                    <details className="faq-item group" open={i === 0}>
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 md:px-7">
+                        <span className="font-book text-lg italic leading-snug text-[#F5ECDF] md:text-xl">{item.question}</span>
+                        <span className="faq-toggle relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D7C9B8]/40 text-[#D7C9B8]">
+                          <span className="absolute h-px w-3.5 bg-current" />
+                          <span className="faq-toggle-v absolute h-3.5 w-px bg-current" />
+                        </span>
+                      </summary>
+                      <div className="faq-body">
+                        <div className="overflow-hidden">
+                          <p className="px-6 pb-6 text-[15px] leading-relaxed text-[#F5ECDF]/70 md:px-7">{item.answer}</p>
+                        </div>
+                      </div>
+                    </details>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section className="section-pad border-t border-beige-100/10">
         <div className="container-xl">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import ServiceIcon from "@/components/ServiceIcon";
+import OfferingCard from "@/components/OfferingCard";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services, getServiceBySlug } from "@/lib/data/services";
@@ -87,21 +87,22 @@ export default function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-xl">
-          <h2 className="font-heading text-2xl font-medium text-beige-50">
-            Ce que couvre cette prestation
-          </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+      {/* Ce que couvre cette prestation — papier peint bordeaux, plaques en relief */}
+      <section
+        className="relative overflow-hidden bg-[#3a0a14] py-20 md:py-28"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,4,10,0.25)_0%,rgba(20,3,8,0.6)_100%)]" />
+        <div className="container-xl relative">
+          <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">La prestation</p>
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">
+              Ce que couvre cette prestation
+            </h2>
+          </Reveal>
+          <div className="mx-auto grid max-w-5xl gap-7 md:grid-cols-2 md:gap-8">
             {service.offerings.map((offering, i) => (
-              <Reveal key={offering.title} delay={i * 90} className="glass-panel p-7">
-                <h3 className="font-heading text-base font-medium text-beige-50">
-                  {offering.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-beige-100/60">
-                  {offering.description}
-                </p>
-              </Reveal>
+              <OfferingCard key={offering.title} title={offering.title} description={offering.description} index={i} />
             ))}
           </div>
         </div>

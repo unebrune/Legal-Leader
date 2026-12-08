@@ -34,7 +34,7 @@ export const CONTENT_FIELDS: ContentField[] = [
   { page: "Accueil", section: "Pourquoi LegalLeader", key: "home.values.title", label: "Titre", defaultValue: "Une exigence constante, une expérience fluide" },
   { page: "Accueil", section: "Pourquoi LegalLeader", key: "home.values.text", label: "Texte", multiline: true, defaultValue: "Cinq principes guident chacun de nos accompagnements, du premier échange à la clôture de votre dossier." },
   { page: "Accueil", section: "Actualités", key: "home.blog.eyebrow", label: "Petit titre", defaultValue: "Actualités juridiques" },
-  { page: "Accueil", section: "Actualités", key: "home.blog.title", label: "Titre", defaultValue: "Nos derniers décryptages pour entrepreneurs" },
+  { page: "Accueil", section: "Actualités", key: "home.blog.title", label: "Titre", defaultValue: "À LA UNE" },
 
   // ---------------- À propos ----------------
   { page: "À propos", section: "Bandeau principal", key: "about.hero.eyebrow", label: "Petit titre", defaultValue: "À propos de LegalLeader" },

@@ -22,10 +22,10 @@ export default function BlogCard({
     <Reveal delay={index * 90} className="h-full">
       <Link
         href={`/blog/${post.slug}`}
-        className="news-glass group flex h-full flex-col p-3 md:p-3.5"
+        className="news-glass group flex h-full flex-col overflow-hidden"
       >
-        {/* Grande image, arrondie à l'intérieur de la carte */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-gradient-to-br from-brown-700 to-brown-900">
+        {/* Grande image bord à bord, sans cadre */}
+        <div className="relative aspect-[5/4] w-full overflow-hidden bg-gradient-to-br from-brown-700 to-brown-900">
           {post.image ? (
             <img
               src={post.image}
@@ -39,21 +39,21 @@ export default function BlogCard({
           )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
           {/* Catégorie en bulle de verre posée sur l'image */}
-          <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-full border border-white/35 bg-ink-950/40 px-3 py-1.5 text-[11px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md">
+          <span className="absolute left-4 top-4 max-w-[85%] truncate rounded-full border border-white/35 bg-ink-950/40 px-3 py-1.5 text-[11px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md">
             {post.category}
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col px-3 pb-3 pt-5 md:px-4">
+        <div className="flex flex-1 flex-col px-6 pb-6 pt-6 md:px-7 md:pb-7">
           <p className="text-[11px] uppercase tracking-[0.18em] text-brown-500">
             {formatDate(post.date)} · {post.readingTime} de lecture
           </p>
-          <h3 className="mt-2.5 line-clamp-2 font-heading text-lg font-medium leading-snug tracking-tight text-ink-950 md:text-xl">
+          <h3 className="mt-2.5 line-clamp-2 font-heading text-xl font-medium leading-snug tracking-tight text-ink-950 md:text-[1.4rem]">
             {post.title}
           </h3>
           <div className="mt-auto flex items-center justify-between pt-5">
             <span className="text-sm font-medium text-[#400A16]">Lire l'article</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#6a1a2a]/60 bg-[#400A16] text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_4px_12px_rgba(64,10,22,0.35)] transition-all duration-300 group-hover:border-[#6b4a33]/60 group-hover:bg-[#230F08]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6a1a2a]/60 bg-[#400A16] text-[#F5ECDF] shadow-[inset_0_1px_0_rgba(255,220,225,0.25),0_4px_12px_rgba(64,10,22,0.35)] transition-all duration-300 group-hover:border-[#6b4a33]/60 group-hover:bg-[#230F08]">
               <ArrowRight size={16} />
             </span>
           </div>

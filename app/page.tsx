@@ -207,12 +207,12 @@ export default async function HomePage() {
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow mb-4">{t("home.blog.eyebrow")}</p>
-            <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#D7C9B8] md:text-5xl">
+            <h2 className="text-balance font-heading text-3xl font-medium tracking-[0.06em] text-[#D7C9B8] md:text-6xl">
               {t("home.blog.title")}
             </h2>
           </Reveal>
 
-          <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:mt-16 md:grid-cols-3">
+          <div className="mx-auto mt-12 grid max-w-[1320px] gap-7 md:mt-16 md:grid-cols-3 lg:gap-8">
             {latestPosts.map((post, i) => (
               <BlogCard key={post.slug} post={post} index={i} />
             ))}

@@ -4,6 +4,47 @@
 -- (après admin.sql, qui crée la fonction is_admin)
 -- =====================================================================
 
+-- 0. Anciennes tables de test (ancienne version de l'espace client) ----
+-- Si des tables « dossiers / documents / messages » existent déjà avec l'ancien
+-- format, on les supprime SI ELLES SONT VIDES. Si elles contiennent des données,
+-- le script s'arrête avec un message (rien n'est effacé).
+do $$
+declare
+  old_format boolean := false;
+  n bigint := 0;
+begin
+  if to_regclass('public.dossiers') is not null and not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'dossiers' and column_name = 'client_id'
+  ) then
+    old_format := true;
+  end if;
+  if to_regclass('public.messages') is not null and not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'messages' and column_name = 'read_by_admin'
+  ) then
+    old_format := true;
+  end if;
+  if to_regclass('public.documents') is not null and not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'documents' and column_name = 'uploaded_by'
+  ) then
+    old_format := true;
+  end if;
+
+  if old_format then
+    if to_regclass('public.dossiers') is not null then execute 'select count(*) from public.dossiers' into n; end if;
+    if n = 0 and to_regclass('public.documents') is not null then execute 'select count(*) from public.documents' into n; end if;
+    if n = 0 and to_regclass('public.messages') is not null then execute 'select count(*) from public.messages' into n; end if;
+    if n > 0 then
+      raise exception 'Les anciennes tables dossiers/documents/messages contiennent des données : envoyez une capture à TechByWe avant de continuer.';
+    end if;
+    drop table if exists public.messages cascade;
+    drop table if exists public.documents cascade;
+    drop table if exists public.dossiers cascade;
+  end if;
+end $$;
+
 -- 1. Clients (un client = un compte de connexion) ----------------------
 create table if not exists public.clients (
   id uuid primary key references auth.users (id) on delete cascade,

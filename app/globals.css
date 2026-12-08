@@ -643,7 +643,7 @@ select:focus-visible {
     position: absolute;
     top: 0;
     bottom: 0;
-    background-image: url("/rideau-velours.jpg");
+    background-image: url("/rideau-noir.jpg");
     background-size: 1400% 100%;
     background-repeat: no-repeat;
     transform-origin: 0 50%;
@@ -665,7 +665,7 @@ select:focus-visible {
 
   .curtain-light {
     background:
-      radial-gradient(42% 55% at 50% 0%, rgba(255, 205, 130, 0.28), rgba(255, 205, 130, 0) 70%),
+      radial-gradient(42% 55% at 50% 0%, rgba(255, 245, 230, 0.16), rgba(255, 245, 230, 0) 70%),
       radial-gradient(70% 60% at 50% 55%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
     animation: curtain-light-in 1.4s ease 0.2s both, curtain-fade 0.8s ease 3.3s forwards;
   }

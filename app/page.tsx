@@ -13,6 +13,7 @@ import { getPosts } from "@/lib/posts";
 import { getContent } from "@/lib/content";
 import ScrollWords from "@/components/ScrollWords";
 import LogoMarquee from "@/components/LogoMarquee";
+import CurtainHem from "@/components/CurtainHem";
 
 export const revalidate = 300;
 
@@ -109,13 +110,14 @@ export default async function HomePage() {
       </section>
 
       {/* Ils nous ont fait confiance */}
-      <section className="border-y border-beige-100/10 py-10 md:py-12">
+      <section className="relative z-20 border-t border-beige-100/10 bg-ink-950 pb-14 pt-10 md:pb-16 md:pt-12">
         <div className="container-xl">
           <p className="mb-7 text-center text-xs font-semibold uppercase tracking-[0.28em] text-gold-500">
             Ils nous ont fait confiance
           </p>
           <LogoMarquee />
         </div>
+        <CurtainHem />
       </section>
 
       {/* Services overview — éventail de cartes en verre sur fond beige */}

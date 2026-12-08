@@ -205,8 +205,8 @@ export default async function HomePage() {
       </section>
 
       {/* Blog preview — bloc marron aux angles arrondis, posé sur le beige */}
-      <div className="bg-[#D7C9B8]">
-      <section className="relative overflow-hidden rounded-[40px] bg-ink-950 py-20 md:rounded-[64px] md:py-28">
+      <div className="bg-[#D7C9B8] px-3 py-6 sm:px-5 md:px-8 md:py-10">
+      <section className="relative overflow-hidden rounded-[32px] bg-ink-950 py-20 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px] md:py-28">
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#bfae9a]/[0.12] blur-[120px]" />
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">

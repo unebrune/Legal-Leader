@@ -50,12 +50,12 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="glass-panel flex flex-col items-center gap-4 p-10 text-center">
-        <CheckCircle2 size={36} className="text-gold-500" />
-        <h3 className="font-heading text-xl font-medium text-beige-50">
+      <div className="contact-panel flex flex-col items-center gap-4 p-10 text-center">
+        <CheckCircle2 size={36} className="text-[#400A16]" />
+        <h3 className="font-heading text-xl font-medium text-ink-950">
           Votre demande a bien été envoyée
         </h3>
-        <p className="max-w-sm text-sm leading-relaxed text-beige-100/60">
+        <p className="max-w-sm text-sm leading-relaxed text-ink-950/70">
           Un juriste LegalLeader vous recontactera sous 24h ouvrées. Vous
           pouvez également nous joindre directement via WhatsApp.
         </p>
@@ -71,7 +71,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel space-y-5 p-8 md:p-10">
+    <form onSubmit={handleSubmit} className="contact-panel space-y-5 p-8 md:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Nom complet" htmlFor="fullName" required>
           <input
@@ -80,7 +80,7 @@ export default function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="input-field"
+            className="contact-input"
           />
         </Field>
         <Field label="Email" htmlFor="email" required>
@@ -90,7 +90,7 @@ export default function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="input-field"
+            className="contact-input"
           />
         </Field>
       </div>
@@ -102,19 +102,19 @@ export default function ContactForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            className="input-field"
+            className="contact-input"
           />
         </Field>
         <Field label="Société" htmlFor="company">
-          <input id="company" name="company" type="text" className="input-field" />
+          <input id="company" name="company" type="text" className="contact-input" />
         </Field>
       </div>
 
       <Field label="Service concerné" htmlFor="serviceInterest">
-        <select id="serviceInterest" name="serviceInterest" className="input-field">
+        <select id="serviceInterest" name="serviceInterest" className="contact-input">
           <option value="">Sélectionner un service</option>
           {services.map((s) => (
-                        <option key={s.slug} value={s.title} className="bg-neutral-900 text-beige-50">
+                        <option key={s.slug} value={s.title} className="bg-[#F3ECE2] text-ink-950">
               {s.title}
             </option>
           ))}
@@ -129,12 +129,12 @@ export default function ContactForm() {
           required
           rows={5}
           placeholder="Décrivez votre projet ou votre besoin juridique..."
-          className="input-field resize-none"
+          className="contact-input resize-none"
         />
       </Field>
 
       {status === "error" && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.06] p-4 text-sm text-red-200/80">
+        <div className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.06] p-4 text-sm text-red-800">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           <p>{errorMessage}</p>
         </div>
@@ -143,7 +143,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#400A16] px-7 py-3.5 font-heading text-sm font-medium tracking-wide text-[#F5ECDF] shadow-[0_10px_25px_-10px_rgba(64,10,22,0.7)] transition-all duration-300 hover:bg-[#230F08] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "loading" ? (
           <>
@@ -155,7 +155,7 @@ export default function ContactForm() {
         )}
       </button>
 
-      <p className="text-center text-xs text-beige-100/40">
+      <p className="text-center text-xs text-ink-950/55">
         Vos données sont traitées de manière confidentielle et ne sont
         utilisées que pour répondre à votre demande.
       </p>
@@ -176,8 +176,8 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-xs font-medium uppercase tracking-wide text-beige-100/55">
-        {label} {required && <span className="text-gold-500">*</span>}
+      <label htmlFor={htmlFor} className="mb-2 block text-xs font-medium uppercase tracking-wide text-[#400A16]/80">
+        {label} {required && <span className="text-[#400A16]">*</span>}
       </label>
       {children}
     </div>

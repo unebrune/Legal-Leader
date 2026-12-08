@@ -41,41 +41,41 @@ export default async function ContactPage() {
       <section id="devis" className="section-pad scroll-mt-24">
         <div className="container-xl grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal className="space-y-8">
-            <div className="glass-panel p-7">
-              <h2 className="eyebrow mb-5">Coordonnées</h2>
+            <div className="contact-panel p-7 md:p-8">
+              <h2 className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#400A16]">Coordonnées</h2>
               <ul className="space-y-4 text-sm">
                 <li className="flex items-start gap-3">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-gold-500" />
-                  <span className="text-beige-100/70">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-[#400A16]" />
+                  <span className="text-ink-950/80">
                     Avenue Marceau
                     <br />
                     75008 PARIS
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone size={18} className="shrink-0 text-gold-500" />
-                  <a href="tel:+33781239321" className="text-beige-100/70 hover:text-gold-400">
+                  <Phone size={18} className="shrink-0 text-[#400A16]" />
+                  <a href="tel:+33781239321" className="text-ink-950/80 hover:text-[#400A16]">
                     +33 7 81 23 93 21
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail size={18} className="shrink-0 text-gold-500" />
-                  <a href="mailto:contact@legal-leader.fr" className="text-beige-100/70 hover:text-gold-400">
+                  <Mail size={18} className="shrink-0 text-[#400A16]" />
+                  <a href="mailto:contact@legal-leader.fr" className="text-ink-950/80 hover:text-[#400A16]">
                     contact@legal-leader.fr
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Clock size={18} className="shrink-0 text-gold-500" />
-                  <span className="text-beige-100/70">Lun–Ven, 9h–19h</span>
+                  <Clock size={18} className="shrink-0 text-[#400A16]" />
+                  <span className="text-ink-950/80">Lun–Ven, 9h–19h</span>
                 </li>
               </ul>
 
-              <div className="mt-6 flex gap-3 border-t border-beige-100/10 pt-6">
+              <div className="mt-6 flex gap-3 border-t border-[#400A16]/15 pt-6">
                 <a
                   href="https://wa.me/33600000000"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/70 transition-colors hover:border-gold-500/50 hover:text-gold-400"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#400A16]/25 text-[#400A16] transition-colors hover:bg-[#400A16] hover:text-[#F5ECDF] hover:border-[#400A16] hover:text-[#400A16]"
                   aria-label="WhatsApp"
                 >
                   <MessageCircle size={17} />
@@ -84,7 +84,7 @@ export default async function ContactPage() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/70 transition-colors hover:border-gold-500/50 hover:text-gold-400"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#400A16]/25 text-[#400A16] transition-colors hover:bg-[#400A16] hover:text-[#F5ECDF] hover:border-[#400A16] hover:text-[#400A16]"
                   aria-label="LinkedIn"
                 >
                   <Linkedin size={17} />
@@ -92,14 +92,16 @@ export default async function ContactPage() {
               </div>
             </div>
 
-            <div className="glass-panel overflow-hidden">
+            <div className="contact-panel p-2.5">
               <iframe
-                title="Localisation du cabinet LegalLeader à Paris"
-                src="https://maps.app.goo.gl/EQGgncn5mvr5T9vy5"
+                title="Localisation du cabinet LegalLeader, avenue Marceau, Paris"
+                src="https://maps.google.com/maps?q=Avenue%20Marceau%2C%2075008%20Paris&z=15&hl=fr&output=embed"
                 width="100%"
-                height="260"
-                style={{ border: 0, filter: "grayscale(0.3) invert(0.92) contrast(0.9)" }}
+                height="300"
+                className="block rounded-[20px]"
+                style={{ border: 0, filter: "sepia(0.25) saturate(0.85)" }}
                 loading="lazy"
+                allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>

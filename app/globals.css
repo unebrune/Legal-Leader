@@ -63,6 +63,22 @@ select:focus-visible {
     @apply w-full rounded-xl border border-beige-100/15 bg-white/[0.03] px-4 py-3 text-sm text-beige-50 placeholder:text-beige-100/30 transition-colors duration-300 focus:border-gold-500/50 focus:bg-white/[0.05] focus:outline-none;
   }
 
+  /* Contact : blocs beige en relief */
+  .contact-panel {
+    @apply relative overflow-hidden rounded-[28px] border border-white/60 bg-[#D7C9B8] text-ink-950;
+    background-image: linear-gradient(160deg, #E6DACB 0%, #D7C9B8 45%, #C9B8A3 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -3px 0 rgba(64, 10, 22, 0.08),
+      0 2px 0 #B9A68F,
+      0 30px 60px -25px rgba(0, 0, 0, 0.75),
+      0 12px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+  .contact-input {
+    @apply w-full rounded-xl border border-[#400A16]/15 bg-[#F3ECE2] px-4 py-3 text-sm text-ink-950 placeholder:text-ink-950/40 transition-all duration-300 focus:border-[#400A16]/50 focus:bg-[#FAF6F0] focus:outline-none;
+    box-shadow: inset 0 2px 4px rgba(35, 15, 8, 0.12), 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
   .link-underline {
     @apply relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gold-500 after:transition-all after:duration-300 after:ease-fluid hover:after:w-full;
   }

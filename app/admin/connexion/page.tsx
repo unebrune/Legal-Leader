@@ -36,7 +36,7 @@ function LoginForm() {
   }
 
   return (
-    <div className="glass-panel w-full max-w-sm p-8">
+    <div className="glass-panel relative w-full max-w-sm bg-[#230F08]/70 p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
       <div className="mb-7 flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/25 bg-gold-500/[0.06] text-gold-400">
           <Lock size={17} />
@@ -72,7 +72,12 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-hero-gradient px-6">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink-950 px-6">
+      <div
+        className="hero-zoom absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url(/admin-salon-velours.jpg)" }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,6,4,0.55)_0%,rgba(20,6,4,0.3)_60%,rgba(20,6,4,0.5)_100%)]" />
       <Suspense>
         <LoginForm />
       </Suspense>

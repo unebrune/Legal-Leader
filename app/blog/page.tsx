@@ -37,10 +37,15 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-xl grid gap-6 md:grid-cols-3">
+      {/* Articles sur papier peint bordeaux */}
+      <section
+        className="section-pad relative overflow-hidden bg-[#3a0a14]"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,4,10,0.2)_0%,rgba(20,3,8,0.55)_100%)]" />
+        <div className="container-xl relative grid gap-6 md:grid-cols-3">
           {posts.length === 0 && (
-            <p className="text-beige-100/55 md:col-span-3">Aucune actualité pour le moment.</p>
+            <p className="text-[#F5ECDF]/70 md:col-span-3">Aucune actualité pour le moment.</p>
           )}
           {posts.map((post, i) => (
             <BlogCard key={post.slug} post={post} index={i} />

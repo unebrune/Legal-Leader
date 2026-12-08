@@ -12,15 +12,15 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const { supabase, user } = await requireAdmin();
-  const { count } = await supabase
-    .from("quote_requests")
-    .select("id", { count: "exact", head: true })
-    .eq("status", "new");
+  const [{ count }, { count: unread }] = await Promise.all([
+    supabase.from("quote_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
+    supabase.from("messages").select("id", { count: "exact", head: true }).eq("sender_type", "client").eq("read_by_admin", false),
+  ]);
 
   return (
     <div className="admin-shell min-h-screen md:flex md:gap-2 md:p-4">
       <AdminBackdrop />
-      <AdminNav email={user.email ?? ""} newRequests={count ?? 0} />
+      <AdminNav email={user.email ?? ""} newRequests={count ?? 0} unreadMessages={unread ?? 0} />
       <div className="min-w-0 flex-1 overflow-x-hidden px-4 py-8 md:px-8 md:py-6">{children}</div>
     </div>
   );

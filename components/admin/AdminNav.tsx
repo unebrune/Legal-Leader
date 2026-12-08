@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Inbox, Newspaper, Type, ExternalLink, LogOut } from "lucide-react";
+import { LayoutDashboard, Inbox, Newspaper, Type, ExternalLink, LogOut, Users } from "lucide-react";
 import { signOut } from "@/app/admin/actions";
 
 const LINKS = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { href: "/admin/demandes", label: "Demandes", icon: Inbox },
+  { href: "/admin/clients", label: "Clients", icon: Users },
   { href: "/admin/actualites", label: "Actualités", icon: Newspaper },
   { href: "/admin/textes", label: "Textes du site", icon: Type },
 ];
 
-export default function AdminNav({ email, newRequests }: { email: string; newRequests: number }) {
+export default function AdminNav({ email, newRequests, unreadMessages = 0 }: { email: string; newRequests: number; unreadMessages?: number }) {
   const pathname = usePathname();
 
   return (
@@ -30,7 +31,8 @@ export default function AdminNav({ email, newRequests }: { email: string; newReq
       <p className="hidden px-6 pb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D7C9B8]/50 md:block">Menu</p>
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-1 md:flex-col md:overflow-visible md:pb-0">
         {LINKS.map(({ href, label, icon: Icon, exact }) => {
-          const active = exact ? pathname === href : pathname.startsWith(href);
+          const active = exact ? pathname === href : pathname.startsWith(href) || (href === "/admin/clients" && pathname.startsWith("/admin/dossiers"));
+          const badge = href === "/admin/demandes" ? newRequests : href === "/admin/clients" ? unreadMessages : 0;
           return (
             <Link
               key={href}
@@ -43,9 +45,9 @@ export default function AdminNav({ email, newRequests }: { email: string; newReq
             >
               <Icon size={17} className={active ? "text-[#400A16]" : ""} />
               {label}
-              {href === "/admin/demandes" && newRequests > 0 && (
+              {badge > 0 && (
                 <span className="admin-pulse ml-auto rounded-full bg-[#400A16] px-2 py-0.5 text-[11px] font-semibold text-[#F3ECE2]">
-                  {newRequests}
+                  {badge}
                 </span>
               )}
             </Link>

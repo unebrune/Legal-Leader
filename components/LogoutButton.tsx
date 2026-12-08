@@ -15,7 +15,7 @@ export default function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout} className="btn-secondary shrink-0 !px-5 !py-2.5 text-xs">
+    <button onClick={handleLogout} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/20 bg-black/20 px-5 py-2.5 text-xs text-[#F5ECDF] backdrop-blur-sm transition-colors hover:bg-black/35">
       <LogOut size={14} />
       Déconnexion
     </button>

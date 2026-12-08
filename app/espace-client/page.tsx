@@ -1,21 +1,22 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Lock, FileUp, ListChecks, MessageSquare, Loader2, AlertCircle, type LucideIcon } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { requestPasswordSetup } from "./actions";
 
 /**
- * Client area entry point.
- *
- * Scope of this build: secure authentication screen only, wired to
- * Supabase Auth. The full dashboard (document upload/download, request
- * tracking, secure messaging — see roadmap cards below) is planned for
- * the next phase once Supabase project credentials and storage buckets
- * are provisioned. See README.md for the schema this screen expects.
+ * Connexion à l'espace client.
+ * Les comptes sont créés par le cabinet (admin) ; le client choisit lui-même
+ * son mot de passe via le lien reçu par email (« Première connexion »).
  */
 export default function EspaceClientPage() {
-  const [mode, setMode] = useState<"signin" | "magic-link">("signin");
+  const [mode, setMode] = useState<"signin" | "setup">("signin");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "setup") setMode("setup");
+  }, []);
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -36,17 +37,20 @@ export default function EspaceClientPage() {
         if (error) throw error;
         window.location.href = "/espace-client/tableau-de-bord";
       } else {
-        const { error } = await supabase.auth.signInWithOtp({ email });
-        if (error) throw error;
+        const res = await requestPasswordSetup(email);
+        if (!res.ok) throw new Error(res.message);
         setStatus("sent");
         return;
       }
     } catch (err) {
       setStatus("error");
+      const msg = err instanceof Error ? err.message : "";
       setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "La connexion à Supabase n'est pas encore configurée pour cet environnement."
+        /invalid login credentials/i.test(msg)
+          ? "Email ou mot de passe incorrect."
+          : /email not confirmed/i.test(msg)
+            ? "Votre compte n'est pas encore activé. Utilisez « Première connexion »."
+            : msg || "Connexion impossible pour le moment. Réessayez dans un instant."
       );
       return;
     }
@@ -104,11 +108,17 @@ export default function EspaceClientPage() {
 
           {status === "sent" ? (
             <div className="rounded-xl border border-[#400A16]/20 bg-[#F3ECE2] p-5 text-sm text-ink-950/80">
-              Un lien de connexion sécurisé vous a été envoyé par email. Vérifiez
-              votre boîte de réception.
+              Si un compte existe pour cette adresse, un email « Créer votre mot de passe »
+              vient de vous être envoyé. Ouvrez-le et cliquez sur le lien (pensez à vérifier
+              vos courriers indésirables).
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {mode === "setup" && (
+                <p className="rounded-xl border border-[#400A16]/15 bg-[#F3ECE2]/70 p-4 text-sm leading-relaxed text-ink-950/75">
+                  Saisissez l'email communiqué à votre juriste : vous recevrez un lien pour choisir vous-même votre mot de passe.
+                </p>
+              )}
               <div>
                 <label htmlFor="email" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#400A16]/80">
                   Email
@@ -159,18 +169,21 @@ export default function EspaceClientPage() {
                 ) : mode === "signin" ? (
                   "Se connecter"
                 ) : (
-                  "Recevoir un lien de connexion"
+                  "Recevoir le lien pour créer mon mot de passe"
                 )}
               </button>
 
               <button
                 type="button"
-                onClick={() => setMode(mode === "signin" ? "magic-link" : "signin")}
+                onClick={() => {
+                  setMode(mode === "signin" ? "setup" : "signin");
+                  setStatus("idle");
+                }}
                 className="w-full text-center text-xs text-[#400A16]/80 underline-offset-4 hover:underline"
               >
                 {mode === "signin"
-                  ? "Se connecter sans mot de passe"
-                  : "Se connecter avec un mot de passe"}
+                  ? "Première connexion ou mot de passe oublié ?"
+                  : "J'ai déjà mon mot de passe"}
               </button>
             </form>
           )}

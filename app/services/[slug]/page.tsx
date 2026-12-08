@@ -54,24 +54,28 @@ export default function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="relative overflow-hidden bg-hero-gradient section-pad">
-        <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.03]" />
-        <div className="container-xl relative">
-          <nav className="mb-8 text-xs text-beige-100/45" aria-label="Fil d'ariane">
-            <Link href="/services" className="hover:text-gold-400">Services</Link>
+      {/* Header : soie bordeaux en fond, texte centré */}
+      <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-[#2a050d] pb-20 pt-36 md:pb-28 md:pt-40">
+        <div
+          className="hero-zoom absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/service-soie-bordeaux.jpg)" }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,3,8,0.25)_0%,rgba(20,3,8,0.6)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+
+        <div className="container-xl relative mx-auto flex max-w-4xl flex-col items-center text-center">
+          <nav className="mb-8 text-xs text-[#F5ECDF]/60" aria-label="Fil d'ariane">
+            <Link href="/services" className="hover:text-[#F5ECDF]">Services</Link>
             <span className="mx-2">/</span>
-            <span className="text-beige-100/70">{service.shortTitle}</span>
+            <span className="text-[#F5ECDF]/85">{service.shortTitle}</span>
           </nav>
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/[0.06] text-gold-400">
-            <ServiceIcon name={service.icon} size={24} strokeWidth={1.75} />
-          </div>
-          <h1 className="max-w-2xl text-balance font-heading text-4xl font-medium tracking-tight text-beige-50 md:text-5xl">
+          <h1 className="text-balance font-heading text-4xl font-medium tracking-tight text-white [text-shadow:0_2px_30px_rgba(0,0,0,0.45)] md:text-6xl">
             {service.title}
           </h1>
-          <p className="mt-6 max-w-xl text-balance text-lg leading-relaxed text-beige-100/65">
+          <p className="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-[#F5ECDF]/85">
             {service.intro}
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/contact#devis" className="btn-primary">
               Demander un devis
               <ArrowRight size={16} />

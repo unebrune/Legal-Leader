@@ -106,11 +106,11 @@ export default async function AboutPage() {
               { title: "Engagement client", text: "Un juriste dédié, joignable, investi dans la réussite de votre projet." },
             ].map((v, i) => (
               <Reveal key={v.title} delay={i * 160} className="h-full">
-                <div className="service-glass group h-full px-7 py-9 text-center transition-transform duration-500 hover:-translate-y-1.5 md:px-9 md:py-11">
-                  <span className="mission-pill relative inline-flex rounded-full px-5 py-2 font-heading text-sm font-medium tracking-wide text-ink-950 md:text-base">
+                <div className="bordeaux-card group h-full px-7 py-9 text-center transition-transform duration-500 hover:-translate-y-1.5 md:px-9 md:py-11">
+                  <span className="mission-pill-dark relative inline-flex rounded-full px-5 py-2 font-heading text-sm font-medium tracking-wide text-white md:text-base">
                     {v.title}
                   </span>
-                  <p className="relative mx-auto mt-5 max-w-sm text-[15px] leading-relaxed text-brown-800/80">{v.text}</p>
+                  <p className="relative mx-auto mt-5 max-w-sm text-[15px] leading-relaxed text-white/85">{v.text}</p>
                 </div>
               </Reveal>
             ))}

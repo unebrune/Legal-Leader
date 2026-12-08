@@ -59,7 +59,7 @@ export default function ServiceDetailPage({
       <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-[#2a050d] pb-20 pt-36 md:pb-28 md:pt-40">
         <div
           className="hero-zoom absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/service-soie-bordeaux.jpg)" }}
+          style={{ backgroundImage: "url(/service-porte-rideau.jpg)" }}
         />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,3,8,0.25)_0%,rgba(20,3,8,0.6)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />

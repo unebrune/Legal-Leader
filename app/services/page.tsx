@@ -42,15 +42,28 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* Texte de présentation : il s'écrit au fil du défilement */}
-      <section className="relative overflow-hidden bg-[#D7C9B8] py-20 md:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6DCCF] blur-[100px]" />
-        <div className="container-xl relative mx-auto max-w-4xl text-center">
-          <ScrollWords
-            text={t("services.hero.text")}
-            className="mx-auto max-w-3xl space-y-8 md:space-y-10"
-            paragraphClassName="text-balance font-heading text-lg font-medium leading-[1.5] tracking-tight text-ink-950 md:text-[1.45rem] md:leading-[1.45]"
+      {/* Texte de présentation à gauche (justifié, s'écrit au défilement), image pleine hauteur à droite */}
+      <section className="relative overflow-hidden bg-[#D7C9B8]">
+        <div className="pointer-events-none absolute left-1/4 top-1/2 h-[460px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E6DCCF] blur-[100px]" />
+
+        {/* image : recouvre toute la moitié droite sur grand écran */}
+        <div className="relative h-[320px] w-full sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
+          <img
+            src="/services-livre-maillet.jpg"
+            alt="Code juridique ouvert, maillet de justice et statuette de la Justice"
+            className="h-full w-full object-cover object-center"
           />
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-[#D7C9B8]/70 to-transparent lg:block" />
+        </div>
+
+        <div className="container-xl relative py-16 md:py-24 lg:py-28">
+          <div className="lg:w-1/2 lg:pr-14 xl:pr-20">
+            <ScrollWords
+              text={t("services.hero.text")}
+              className="space-y-7 md:space-y-8"
+              paragraphClassName="text-justify font-heading text-lg font-medium leading-[1.55] tracking-tight text-ink-950 [hyphens:auto] md:text-[1.3rem] md:leading-[1.55]"
+            />
+          </div>
         </div>
       </section>
 

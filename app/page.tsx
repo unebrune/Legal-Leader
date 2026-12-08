@@ -28,11 +28,11 @@ export default async function HomePage() {
         {/* Photo de fond : léger zoom puis retour, en boucle */}
         <div
           className="hero-zoom absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/hero-senat.jpg)" }}
+          style={{ backgroundImage: "url(/hero-bibliotheque.jpg)" }}
           aria-hidden="true"
         />
-        {/* Voile brun pour garder le texte lisible sur la vidéo claire */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,15,8,0.82)_0%,rgba(42,29,18,0.7)_45%,rgba(42,29,18,0.5)_100%)]" />
+        {/* Voile léger : l'image est déjà sombre, on garde juste le centre lisible */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,6,4,0.55)_0%,rgba(20,6,4,0.3)_50%,rgba(20,6,4,0.15)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
         <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.04]" />
 

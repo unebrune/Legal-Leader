@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/admin";
 import AdminNav from "@/components/admin/AdminNav";
+import AdminBackdrop from "@/components/admin/AdminBackdrop";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -17,9 +18,10 @@ export default async function AdminPanelLayout({ children }: { children: React.R
     .eq("status", "new");
 
   return (
-    <div className="min-h-screen bg-ink-950 md:flex">
+    <div className="admin-shell min-h-screen md:flex md:gap-2 md:p-4">
+      <AdminBackdrop />
       <AdminNav email={user.email ?? ""} newRequests={count ?? 0} />
-      <div className="min-w-0 flex-1 overflow-x-hidden px-5 py-8 md:px-10 md:py-10">{children}</div>
+      <div className="min-w-0 flex-1 overflow-x-hidden px-4 py-8 md:px-8 md:py-6">{children}</div>
     </div>
   );
 }

@@ -88,7 +88,14 @@ select:focus-visible {
     @apply font-heading text-2xl font-medium tracking-tight text-beige-50 md:text-3xl;
   }
   .admin-card {
-    @apply rounded-2xl border border-beige-100/10 bg-brown-900/40;
+    @apply relative rounded-[22px] border border-white/[0.12];
+    background: linear-gradient(145deg, rgba(64, 10, 22, 0.42) 0%, rgba(35, 15, 8, 0.38) 100%);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 24px 50px -24px rgba(0, 0, 0, 0.75);
   }
   .admin-label {
     @apply mb-2 block text-xs font-medium uppercase tracking-wide text-beige-100/55;
@@ -97,7 +104,8 @@ select:focus-visible {
     @apply inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
   }
   .admin-icon {
-    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-500/25 bg-gold-500/[0.06] text-gold-400;
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#D7C9B8]/25 bg-[#D7C9B8]/10 text-[#E9DCCB];
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
   }
   .admin-icon-btn {
     @apply flex h-9 w-9 items-center justify-center rounded-full border border-beige-100/15 text-beige-100/60 transition-colors hover:border-gold-500/40 hover:text-beige-50;
@@ -960,4 +968,76 @@ select:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
+}
+
+/* =========================================================
+   Espace admin : fond salon velours, bulles, verre
+   ========================================================= */
+.admin-shell { position: relative; isolation: isolate; }
+.admin-backdrop {
+  position: fixed; inset: 0; z-index: -2;
+  background: #1a0a06 url(/admin-salon-velours.jpg) center / cover no-repeat;
+}
+.admin-backdrop::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(26, 8, 6, 0.55) 0%, rgba(20, 6, 4, 0.78) 70%),
+    linear-gradient(to bottom, rgba(20, 6, 4, 0.35), rgba(20, 6, 4, 0.85));
+}
+.admin-bubbles { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.admin-bubble {
+  position: absolute; border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 45%, transparent 70%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset -8px -10px 24px rgba(64, 10, 22, 0.35), inset 6px 6px 18px rgba(255, 255, 255, 0.06);
+  animation: admin-float var(--d, 22s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.admin-glow {
+  position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.55;
+  animation: admin-float var(--d, 26s) ease-in-out infinite;
+}
+@keyframes admin-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(30px, -40px, 0) scale(1.06); }
+  66% { transform: translate3d(-25px, 25px, 0) scale(0.96); }
+}
+.admin-sidebar {
+  background: linear-gradient(170deg, rgba(64, 10, 22, 0.55), rgba(35, 15, 8, 0.55));
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.admin-stat { overflow: hidden; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s; }
+.admin-stat:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 30px 60px -20px rgba(64, 10, 22, 0.9); }
+.admin-stat::before {
+  content: ""; position: absolute; top: -40%; left: -30%; width: 60%; height: 180%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: rotate(12deg) translateX(-120%); transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.admin-stat:hover::before { transform: rotate(12deg) translateX(320%); }
+.admin-stat-orb {
+  position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, rgba(215, 201, 184, 0.35), rgba(64, 10, 22, 0.15) 60%, transparent 72%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: admin-float 14s ease-in-out infinite;
+}
+.admin-progress { height: 4px; border-radius: 9999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.admin-progress > span {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, #D7C9B8, #F3ECE2);
+  transform-origin: left; animation: admin-grow 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes admin-grow { from { transform: scaleX(0); } }
+.admin-rise { animation: admin-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--delay, 0s); }
+@keyframes admin-rise { from { opacity: 0; transform: translateY(18px); } }
+.admin-pulse { position: relative; }
+.admin-pulse::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 1px solid rgba(215, 201, 184, 0.6);
+  animation: admin-ping 2s ease-out infinite;
+}
+@keyframes admin-ping { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .admin-bubble, .admin-glow, .admin-stat-orb, .admin-rise, .admin-progress > span, .admin-pulse::after { animation: none; }
 }

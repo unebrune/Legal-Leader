@@ -94,7 +94,16 @@ export default function Footer() {
 
       <div className="border-t border-beige-100/10">
         <div className="container-xl flex flex-col gap-3 py-6 text-xs text-beige-100/40 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} LegalLeader. Tous droits réservés. Propulsée par TECHBYWE</p>
+          <p>© {new Date().getFullYear()} LegalLeader. Tous droits réservés. Propulsée par{" "}
+            <a
+              href="https://www.techbywe.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-beige-100/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              TECHBYWE
+            </a>
+          </p>
           <div className="flex gap-5">
             <Link href="/mentions-legales" className="hover:text-beige-100/70">
               Mentions légales

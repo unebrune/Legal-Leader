@@ -351,22 +351,22 @@ select:focus-visible {
   .mp-rail {
     border-radius: 9999px;
     background: linear-gradient(180deg, #120805 0%, #2a160c 50%, #0c0503 100%);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(255, 220, 170, 0.12), 0 0 0 1px rgba(214, 170, 92, 0.35), 0 0 0 4px rgba(35, 15, 8, 0.9), 0 0 0 5px rgba(214, 170, 92, 0.25);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 -1px 0 rgba(255, 220, 170, 0.12), 0 0 0 1px rgba(215, 201, 184, 0.35), 0 0 0 4px rgba(35, 15, 8, 0.9), 0 0 0 5px rgba(215, 201, 184, 0.22);
   }
   .mp-rail-fill {
     width: calc(var(--fill) * 100%);
     border-radius: 9999px;
-    background: linear-gradient(180deg, #fbe7b0 0%, #d6aa5c 40%, #a67a2c 70%, #e9c776 100%);
-    box-shadow: 0 0 14px rgba(230, 190, 110, 0.55), inset 0 1px 0 rgba(255, 250, 230, 0.7);
+    background: linear-gradient(180deg, #faf6ef 0%, #e6dccf 35%, #D7C9B8 65%, #ebe2d6 100%);
+    box-shadow: 0 0 14px rgba(215, 201, 184, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
-  .mp-rail-end { position: absolute; top: 50%; transform: translateY(-50%); color: #d6aa5c; font-size: 22px; line-height: 1; }
+  .mp-rail-end { position: absolute; top: 50%; transform: translateY(-50%); color: #D7C9B8; font-size: 22px; line-height: 1; }
   .mp-rail-end-l { left: -34px; transform: translateY(-50%) scaleX(-1); }
   .mp-rail-end-r { right: -34px; }
   .mp-seal-head {
     left: calc(var(--fill) * 100%);
     transform: translate(-50%, -50%);
     z-index: 3;
-    filter: drop-shadow(0 0 18px rgba(230, 190, 110, 0.55));
+    filter: drop-shadow(0 0 18px rgba(215, 201, 184, 0.5));
   }
   .mp-wax {
     display: flex;
@@ -422,13 +422,13 @@ select:focus-visible {
   .mp-rail-v {
     border-radius: 9999px;
     background: linear-gradient(90deg, #120805, #2a160c 50%, #0c0503);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(214, 170, 92, 0.35);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(215, 201, 184, 0.35);
   }
   .mp-rail-v-fill {
     height: calc(var(--fill) * 100%);
     border-radius: 9999px;
-    background: linear-gradient(90deg, #fbe7b0, #d6aa5c 45%, #a67a2c);
-    box-shadow: 0 0 12px rgba(230, 190, 110, 0.5);
+    background: linear-gradient(90deg, #faf6ef, #D7C9B8 50%, #c4b4a0);
+    box-shadow: 0 0 12px rgba(215, 201, 184, 0.5);
   }
   .mp-wax-v { width: 40px; height: 40px; font-size: 12px; }
 

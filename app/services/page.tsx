@@ -89,7 +89,7 @@ export default async function ServicesPage() {
 
       {/* Méthode — bloc marron détaché aux angles arrondis ; barre dorée qui se remplit au défilement */}
       <div className="bg-[#D7C9B8] px-3 py-6 sm:px-5 md:px-8 md:py-10">
-        <section className="relative overflow-clip rounded-[32px] bg-ink-950 py-20 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px] md:py-24 lg:py-0">
+        <section className="relative overflow-clip rounded-[32px] bg-ink-950 py-20 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] [clip-path:inset(0_round_32px)] md:rounded-[56px] md:py-24 md:[clip-path:inset(0_round_56px)] lg:py-0">
           <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#400A16]/25 blur-[140px]" />
           <div className="container-xl relative">
             <div className="mx-auto max-w-6xl">

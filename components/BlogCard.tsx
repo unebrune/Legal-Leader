@@ -38,10 +38,6 @@ export default function BlogCard({
             </div>
           )}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
-          {/* Catégorie en bulle de verre posée sur l'image */}
-          <span className="absolute left-4 top-4 max-w-[85%] truncate rounded-full border border-white/35 bg-ink-950/40 px-3 py-1.5 text-[11px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md">
-            {post.category}
-          </span>
         </div>
 
         <div className="flex flex-1 flex-col px-6 pb-6 pt-6 md:px-7 md:pb-7">

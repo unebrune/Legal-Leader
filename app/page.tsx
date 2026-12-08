@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceFan from "@/components/ServiceFan";
-import Gavel from "@/components/Gavel";
+import Scales from "@/components/Scales";
 import Testimonials from "@/components/Testimonials";
 import BlogCard from "@/components/BlogCard";
 import CTASection from "@/components/CTASection";
@@ -127,7 +127,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[640px] -translate-x-1/2 rounded-full bg-[#E6DCCF] blur-[90px]" />
 
         {/* Marteau de juge, fixe en haut à droite : seul son geste suit le défilement */}
-        <Gavel className="pointer-events-none absolute right-[3%] top-10 hidden h-[200px] w-[255px] lg:block xl:right-[6%] xl:top-12 xl:h-[240px] xl:w-[305px]" />
+        <Scales className="pointer-events-none absolute right-[3%] top-24 hidden h-[230px] w-[225px] lg:block xl:right-[6%] xl:top-24 xl:h-[270px] xl:w-[262px]" />
 
         <div className="container-xl relative">
           <Reveal className="mx-auto max-w-2xl text-center">

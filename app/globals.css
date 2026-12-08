@@ -350,66 +350,104 @@ select:focus-visible {
     box-shadow: inset 0 1px 0 rgba(255, 235, 238, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
   }
 
-  /* ---- Rideau d'ouverture (velours noir, cantonnière bordeaux) ---- */
+  /* ---- Rideau d'ouverture : salon royal (velours noir, cantonnière bordeaux, or) ---- */
   .curtain-seen .curtain-root { display: none; }
-  .curtain-root { animation: curtain-out 0.7s ease 3.15s forwards; cursor: pointer; }
-  .curtain-panel {
+  .curtain-root { cursor: pointer; animation: curtain-out 0.55s ease 4s forwards; }
+  .curtain-dark { animation: curtain-fade 1s ease 0.1s forwards; }
+
+  .curtain-panel { position: absolute; top: 0; bottom: 0; width: 50.6%; }
+  .curtain-left { left: 0; }
+  .curtain-right { right: 0; transform: scaleX(-1); }
+  .curtain-sway {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0;
+    animation: curtain-breathe 2.2s ease-in-out 0s 1, curtain-trail 2s cubic-bezier(0.6, 0, 0.3, 1) 2.3s 1;
+  }
+  .curtain-strip {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 52%;
     background-image: url("/rideau-velours.jpg");
-    background-size: auto 100%;
-    background-repeat: repeat-x;
-    box-shadow: inset 0 -60px 80px -40px rgba(0, 0, 0, 0.8);
+    background-size: 1400% 100%;
+    background-repeat: no-repeat;
+    transform-origin: 0 50%;
+    box-shadow: inset 0 -90px 90px -50px rgba(0, 0, 0, 0.85);
+    animation: curtain-strip 1.9s cubic-bezier(0.68, 0, 0.22, 1) calc(2.3s + var(--d)) forwards;
     will-change: transform;
   }
-  .curtain-left {
-    left: 0;
-    transform-origin: left center;
-    animation: curtain-open-l 2.1s cubic-bezier(0.65, 0, 0.25, 1) 1.15s forwards;
-  }
-  .curtain-right {
-    right: 0;
-    transform-origin: right center;
-    background-position: right top;
-    animation: curtain-open-r 2.1s cubic-bezier(0.65, 0, 0.25, 1) 1.15s forwards;
-  }
-  /* ombre et reflet sur le bord intérieur de chaque pan */
-  .curtain-left::after,
-  .curtain-right::after {
+  /* bord intérieur du pan : reflet puis ombre profonde */
+  .curtain-strip:nth-child(14)::after {
     content: "";
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 70px;
+    right: 0;
+    width: 120%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(150, 125, 115, 0.16) 55%, rgba(0, 0, 0, 0.85));
   }
-  .curtain-left::after { right: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(120, 100, 95, 0.18) 55%, rgba(0, 0, 0, 0.75)); }
-  .curtain-right::after { left: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0), rgba(120, 100, 95, 0.18) 55%, rgba(0, 0, 0, 0.75)); }
-  .curtain-glow {
-    background: radial-gradient(60% 45% at 50% 18%, rgba(255, 196, 120, 0.16), rgba(255, 196, 120, 0) 70%);
-    animation: curtain-fade 1.2s ease 1.6s forwards;
-  }
-  .curtain-emblem { animation: curtain-emblem 1.2s ease forwards; }
-  .curtain-valance { animation: curtain-valance 0.9s cubic-bezier(0.6, 0, 0.3, 1) 2.55s forwards; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6)); }
+  .curtain-edge { display: none; }
 
-  @keyframes curtain-open-l {
-    0% { transform: translateX(0) scaleX(1); }
-    12% { transform: translateX(1.2%) scaleX(1); }
-    100% { transform: translateX(-4%) scaleX(0.16); }
+  .curtain-light {
+    background:
+      radial-gradient(42% 55% at 50% 0%, rgba(255, 205, 130, 0.28), rgba(255, 205, 130, 0) 70%),
+      radial-gradient(70% 60% at 50% 55%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+    animation: curtain-light-in 1.4s ease 0.2s both, curtain-fade 0.8s ease 3.3s forwards;
   }
-  @keyframes curtain-open-r {
-    0% { transform: translateX(0) scaleX(1); }
-    12% { transform: translateX(-1.2%) scaleX(1); }
-    100% { transform: translateX(4%) scaleX(0.16); }
+  .curtain-dust { animation: curtain-fade 0.8s ease 3.1s forwards; }
+  .curtain-dust span {
+    position: absolute;
+    border-radius: 9999px;
+    background: #f7d98f;
+    box-shadow: 0 0 6px 2px rgba(247, 217, 143, 0.6);
+    opacity: 0;
+    animation-name: curtain-dust;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .curtain-emblem { opacity: 0; animation: curtain-emblem 2.1s cubic-bezier(0.3, 0, 0.2, 1) 0.5s forwards; }
+  .curtain-logo {
+    -webkit-mask: url("/mon-logo.png") center / contain no-repeat;
+    mask: url("/mon-logo.png") center / contain no-repeat;
+    background: linear-gradient(110deg, #8a5f1c 0%, #d4a24a 30%, #fff4cf 46%, #d4a24a 54%, #8a5f1c 80%, #c99a45 100%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    filter: drop-shadow(0 0 18px rgba(217, 170, 90, 0.45));
+    animation: curtain-shine 1.6s ease-in-out 0.9s forwards;
+  }
+  .curtain-line { transform: scaleX(0); animation: curtain-line 0.9s ease 1s forwards; }
+
+  .curtain-valance {
+    transform: translateY(-100%);
+    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.65));
+    animation: curtain-valance-in 1.1s cubic-bezier(0.3, 1.25, 0.5, 1) 0.15s forwards, curtain-valance-out 0.8s cubic-bezier(0.6, 0, 0.35, 1) 3.65s forwards;
+  }
+
+  @keyframes curtain-strip { to { transform: translateX(var(--tx)) scaleX(0.2); } }
+  @keyframes curtain-breathe { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-0.6deg); } }
+  @keyframes curtain-trail {
+    0% { transform: skewX(0deg); }
+    35% { transform: skewX(-4.5deg); }
+    75% { transform: skewX(1.2deg); }
+    100% { transform: skewX(0deg); }
+  }
+  @keyframes curtain-light-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes curtain-dust {
+    0% { opacity: 0; transform: translateY(0); }
+    40% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-46px); }
   }
   @keyframes curtain-emblem {
-    0% { opacity: 0; transform: scale(0.96); }
-    35% { opacity: 1; transform: scale(1); }
-    80% { opacity: 1; }
-    100% { opacity: 0; transform: scale(1.04); }
+    0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(6px); }
+    30% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    72% { opacity: 1; transform: scale(1.01); }
+    100% { opacity: 0; transform: translateY(-14px) scale(1.06); filter: blur(4px); }
   }
-  @keyframes curtain-valance { to { transform: translateY(-105%); } }
+  @keyframes curtain-shine { to { background-position: 0% 0; } }
+  @keyframes curtain-line { to { transform: scaleX(1); } }
+  @keyframes curtain-valance-in { to { transform: translateY(0); } }
+  @keyframes curtain-valance-out { from { transform: translateY(0); } to { transform: translateY(-105%); } }
   @keyframes curtain-fade { to { opacity: 0; } }
   @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
 

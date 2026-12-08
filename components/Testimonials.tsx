@@ -29,7 +29,7 @@ const TESTIMONIALS: Testimonial[] = [
 
 /**
  * Avis clients qui défilent automatiquement (pause au survol),
- * en cartes de verre sur fond beige.
+ * en cartes bordeaux sur fond noir.
  */
 export default function Testimonials() {
   // Liste dupliquée pour une boucle continue
@@ -43,10 +43,10 @@ export default function Testimonials() {
           <figure
             key={i}
             aria-hidden={i >= TESTIMONIALS.length}
-            className="bordeaux-glass relative flex w-[300px] shrink-0 flex-col p-7 md:w-[400px] md:p-9"
+            className="bordeaux-card relative flex w-[300px] shrink-0 flex-col p-7 md:w-[400px] md:p-9"
           >
             <span aria-hidden className="relative font-heading text-6xl leading-none text-[#E9C9B0]/40">“</span>
-            <blockquote className="relative -mt-3 flex-1 text-[15px] leading-relaxed text-[#F5ECDF]/90 md:text-base">
+            <blockquote className="relative -mt-3 flex-1 text-[15px] leading-relaxed text-white md:text-base">
               {t.quote}
             </blockquote>
             <figcaption className="relative mt-7 flex items-center gap-3 border-t border-white/15 pt-5">
@@ -54,7 +54,7 @@ export default function Testimonials() {
                 {t.name.replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 2).toUpperCase()}
               </span>
               <span>
-                <span className="block text-sm font-medium text-[#F5ECDF]">{t.name}</span>
+                <span className="block text-sm font-medium text-white">{t.name}</span>
                 <span className="block text-xs text-[#F5ECDF]/60">{t.role}</span>
               </span>
             </figcaption>

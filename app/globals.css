@@ -350,6 +350,15 @@ select:focus-visible {
     box-shadow: inset 0 1px 0 rgba(255, 235, 238, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
   }
 
+  /* ---- Cartes d'avis : bordeaux exact de la charte (#400A16) ---- */
+  .bordeaux-card {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 210, 215, 0.16);
+    background-color: #400A16;
+    background-image: radial-gradient(120% 80% at 15% 0%, rgba(255, 220, 225, 0.07), rgba(255, 220, 225, 0) 60%);
+    box-shadow: inset 0 1px 0 rgba(255, 220, 225, 0.18), 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+  }
+
   /* ---- Rideau d'ouverture : salon royal (velours noir, cantonnière bordeaux, or) ---- */
   .curtain-seen .curtain-root { display: none; }
   .curtain-root { cursor: pointer; animation: curtain-out 0.55s ease 4s forwards; }

@@ -86,7 +86,7 @@ module.exports = {
         shimmer: "shimmer 3s linear infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         marquee: "marquee 28s linear infinite",
-        testimonials: "testimonials 60s linear infinite",
+        testimonials: "testimonials 42s linear infinite",
       },
     },
   },

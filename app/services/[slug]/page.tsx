@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import OfferingCard from "@/components/OfferingCard";
+import LawBookCover from "@/components/LawBookCover";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services, getServiceBySlug } from "@/lib/data/services";
@@ -161,25 +162,28 @@ export default function ServiceDetailPage({
         </section>
       </div>
 
-      <section className="section-pad border-t border-beige-100/10">
-        <div className="container-xl">
-          <h2 className="font-heading text-2xl font-medium text-beige-50">
-            Autres services associés
-          </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {otherServices.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/services/${s.slug}`}
-                className="glass-panel group p-6 transition-all duration-300 ease-fluid hover:border-gold-500/30"
-              >
-                <h3 className="font-heading text-sm font-medium text-beige-50">{s.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-beige-100/55">{s.summary}</p>
-              </Link>
-            ))}
+      {/* Autres services — bloc arrondi sur papier peint bordeaux, en couvertures de livres */}
+      <div className="bg-[#D7C9B8] px-3 pb-6 sm:px-5 md:px-8 md:pb-10">
+        <section
+          className="relative overflow-hidden rounded-[32px] bg-[#3a0a14] py-16 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px] md:py-24"
+          style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+        >
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,4,10,0.25)_0%,rgba(20,3,8,0.6)_100%)]" />
+          <div className="container-xl relative">
+            <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">Pour aller plus loin</p>
+              <h2 className="text-balance font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">
+                Autres services associés
+              </h2>
+            </Reveal>
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {otherServices.map((s) => (
+                <LawBookCover key={s.slug} service={s} index={services.findIndex((x) => x.slug === s.slug)} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <CTASection />
     </>

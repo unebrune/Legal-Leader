@@ -347,6 +347,19 @@ select:focus-visible {
     box-shadow: inset 0 1px 0 rgba(255, 235, 238, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
   }
 
+  /* ---- Encadré « Prochaine étape » sur papier peint bordeaux ---- */
+  .cta-wallpaper {
+    border-radius: 36px;
+    border: 1px solid rgba(255, 210, 215, 0.22);
+    background-color: #3a0a14;
+    background-image:
+      radial-gradient(ellipse at center, rgba(30, 4, 10, 0.55) 0%, rgba(30, 4, 10, 0.3) 55%, rgba(20, 3, 8, 0.6) 100%),
+      url("/papier-peint-bordeaux-v2.jpg");
+    background-size: 100% 100%, 592px auto;
+    background-repeat: no-repeat, repeat;
+    box-shadow: inset 0 1px 0 rgba(255, 220, 225, 0.25), 0 34px 70px -24px rgba(35, 15, 8, 0.6);
+  }
+
   /* ---- Cartes d'avis : bordeaux exact de la charte (#400A16) ---- */
   .bordeaux-card {
     border-radius: 28px;

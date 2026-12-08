@@ -12,7 +12,7 @@ export default async function CTASection() {
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-[260px] w-[520px] -translate-x-1/2 rounded-full bg-[#c9a27a]/35 blur-[90px]" />
 
       <div className="container-xl relative">
-        <Reveal className="bordeaux-glass relative overflow-hidden !rounded-[36px] mx-auto max-w-5xl px-7 py-14 text-center md:px-16 md:py-20">
+        <Reveal className="cta-wallpaper relative overflow-hidden mx-auto max-w-5xl px-7 py-14 text-center md:px-16 md:py-20">
           <div className="relative">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">{t("cta.eyebrow")}</p>
             <h2 className="mx-auto max-w-xl text-balance font-heading text-3xl font-medium tracking-tight text-[#F5ECDF] md:text-4xl">

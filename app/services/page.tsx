@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import ServiceCard from "@/components/ServiceCard";
+import LawBookCover from "@/components/LawBookCover";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/ScrollReveal";
 import { services } from "@/lib/data/services";
@@ -67,11 +67,22 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-xl grid gap-6 md:grid-cols-3">
-          {services.map((service, i) => (
-            <ServiceCard key={service.slug} service={service} index={i} />
-          ))}
+      {/* Nos services : couvertures de codes juridiques sur papier peint bordeaux */}
+      <section
+        className="relative overflow-hidden bg-[#3a0a14] py-20 md:py-28"
+        style={{ backgroundImage: "url(/papier-peint-bordeaux-v2.jpg)", backgroundRepeat: "repeat", backgroundSize: "592px auto" }}
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,4,10,0.25)_0%,rgba(20,3,8,0.6)_100%)]" />
+        <div className="container-xl relative">
+          <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#E9C9B0]">Nos expertises</p>
+            <h2 className="font-heading text-4xl font-medium tracking-[0.08em] text-[#F5ECDF] md:text-6xl">NOS SERVICES</h2>
+          </Reveal>
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, i) => (
+              <LawBookCover key={service.slug} service={service} index={i} />
+            ))}
+          </div>
         </div>
       </section>
 

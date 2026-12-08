@@ -347,6 +347,90 @@ select:focus-visible {
     box-shadow: inset 0 1px 0 rgba(255, 235, 238, 0.4), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
   }
 
+  /* ---- Services en couvertures de codes juridiques reliés cuir ---- */
+  .lawbook {
+    perspective: 1600px;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+  }
+  .lawbook:hover { transform: translateY(-12px); filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35)); }
+  .lawbook-pages {
+    border-radius: 2px 6px 6px 2px;
+    background:
+      repeating-linear-gradient(90deg, rgba(120, 95, 60, 0.16) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+      linear-gradient(90deg, #d9cbb0, #f3ead6 20%, #efe4cc);
+    box-shadow: inset 0 0 18px rgba(90, 60, 30, 0.35);
+  }
+  .lawbook-cover {
+    border-radius: 4px 12px 12px 4px;
+    transform-origin: left center;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    background-blend-mode: overlay, normal, normal;
+    background-size: 260px auto, 100% 100%, 100% 100%;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset -6px 0 10px -4px rgba(0, 0, 0, 0.45),
+      inset 0 -10px 18px -10px rgba(0, 0, 0, 0.5),
+      inset 0 10px 18px -12px rgba(255, 235, 210, 0.25);
+    overflow: hidden;
+  }
+  .lawbook:hover .lawbook-cover { transform: rotateY(-24deg); }
+  .book-bordeaux {
+    background-color: #400A16;
+    background-image: url("/cuir-grain.jpg"), radial-gradient(120% 90% at 30% 15%, rgba(255, 190, 200, 0.16), rgba(0, 0, 0, 0) 60%), linear-gradient(160deg, #561020 0%, #400A16 50%, #2a050d 100%);
+  }
+  .book-brown {
+    background-color: #2E150C;
+    background-image: url("/cuir-grain.jpg"), radial-gradient(120% 90% at 30% 15%, rgba(255, 215, 170, 0.16), rgba(0, 0, 0, 0) 60%), linear-gradient(160deg, #4a2614 0%, #2E150C 55%, #1a0a05 100%);
+  }
+  .book-vellum {
+    background-color: #D7C9B8;
+    background-image: url("/cuir-grain.jpg"), radial-gradient(120% 90% at 30% 15%, rgba(255, 252, 240, 0.55), rgba(0, 0, 0, 0) 60%), linear-gradient(160deg, #e8dcc6 0%, #D7C9B8 55%, #bba88f 100%);
+  }
+  .lawbook-spine {
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 14%, rgba(255, 225, 170, 0.22) 14% 14.6%, rgba(0, 0, 0, 0.45) 14.6% 16%, rgba(0, 0, 0, 0) 16% 22%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(255, 220, 190, 0.12) 45%, rgba(0, 0, 0, 0.5) 100%);
+  }
+  .lawbook-spine::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: -6px;
+    width: 6px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 230, 200, 0.12));
+  }
+  .lawbook-frame { border: 1.5px solid rgba(214, 170, 92, 0.85); border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+  .lawbook-frame-inner { border: 0.75px solid rgba(214, 170, 92, 0.55); border-radius: 2px; }
+  .lawbook-frame::before, .lawbook-frame::after {
+    content: "❖";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    line-height: 1;
+    color: #d6aa5c;
+  }
+  .lawbook-frame::before { top: -7px; }
+  .lawbook-frame::after { bottom: -7px; }
+  .lawbook-gilt { color: #d6aa5c; }
+  .lawbook-title {
+    color: #e6c27a;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 240, 200, 0.18);
+  }
+  .lawbook-cta { color: #f3dfae; }
+  /* vélin beige : fers foncés pour rester lisibles */
+  .book-vellum .lawbook-gilt { color: #7a5418; }
+  .book-vellum .lawbook-title { color: #400A16; text-shadow: 0 1px 0 rgba(255, 245, 225, 0.7); }
+  .book-vellum .lawbook-frame { border-color: rgba(122, 84, 24, 0.75); }
+  .book-vellum .lawbook-frame-inner { border-color: rgba(122, 84, 24, 0.45); }
+  .book-vellum .lawbook-frame::before, .book-vellum .lawbook-frame::after { color: #7a5418; }
+  .book-vellum .lawbook-cta { color: #400A16; }
+  .book-vellum .lawbook-spine {
+    background:
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 14%, rgba(255, 250, 235, 0.5) 14% 14.6%, rgba(90, 60, 30, 0.35) 14.6% 16%, rgba(0, 0, 0, 0) 16% 22%),
+      linear-gradient(90deg, rgba(90, 60, 30, 0.35), rgba(255, 250, 235, 0.3) 45%, rgba(90, 60, 30, 0.3) 100%);
+  }
+
   /* ---- Encadré « Prochaine étape » sur papier peint bordeaux ---- */
   .cta-wallpaper {
     border-radius: 36px;

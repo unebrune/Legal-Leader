@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import HideOnAdmin from "@/components/HideOnAdmin";
+import CurtainIntro from "@/components/CurtainIntro";
 
 const SITE_URL = "https://www.legal-leader.fr";
 
@@ -80,12 +81,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={GeistSans.variable}>
+    <html lang="fr" className={GeistSans.variable} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* rideau déjà vu pendant cette session : on le masque avant l'affichage */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('ll-curtain')==='1')document.documentElement.classList.add('curtain-seen')}catch(e){}",
+          }}
+        />
+        <HideOnAdmin>
+          <CurtainIntro />
+        </HideOnAdmin>
         <HideOnAdmin>
           <Header />
         </HideOnAdmin>

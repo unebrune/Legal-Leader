@@ -25,7 +25,7 @@ export default async function ServicesPage() {
       <section className="hero-video-section relative overflow-hidden bg-ink-950">
         <div
           className="services-hero-bg absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/services-montagnes.jpg)" }}
+          style={{ backgroundImage: "url(/services-salon-royal.jpg)" }}
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,15,8,0.55)_0%,rgba(42,29,18,0.45)_55%,rgba(42,29,18,0.3)_100%)]" />

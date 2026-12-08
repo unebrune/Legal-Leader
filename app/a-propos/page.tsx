@@ -143,7 +143,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad border-t border-beige-100/10">
+      {/* Notre positionnement — bloc marron détaché, angles arrondis, posé sur le beige */}
+      <div className="bg-[#D7C9B8] px-3 py-6 sm:px-5 md:px-8 md:py-10">
+      <section className="section-pad relative overflow-hidden rounded-[32px] bg-ink-950 shadow-[0_30px_60px_-30px_rgba(35,15,8,0.6)] md:rounded-[56px]">
         <div className="container-xl">
           <SectionHeading
             eyebrow={t("about.position.eyebrow")}
@@ -155,6 +157,7 @@ export default async function AboutPage() {
           </Reveal>
         </div>
       </section>
+      </div>
 
       <CTASection />
     </>

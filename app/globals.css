@@ -673,8 +673,8 @@ select:focus-visible {
   .curtain-dust span {
     position: absolute;
     border-radius: 9999px;
-    background: #f7d98f;
-    box-shadow: 0 0 6px 2px rgba(247, 217, 143, 0.6);
+    background: #9b2a40;
+    box-shadow: 0 0 6px 2px rgba(155, 42, 64, 0.75), 0 0 2px rgba(214, 120, 140, 0.6);
     opacity: 0;
     animation-name: curtain-dust;
     animation-timing-function: ease-in-out;
@@ -685,10 +685,10 @@ select:focus-visible {
   .curtain-logo {
     -webkit-mask: url("/mon-logo.png") center / contain no-repeat;
     mask: url("/mon-logo.png") center / contain no-repeat;
-    background: linear-gradient(110deg, #8a5f1c 0%, #d4a24a 30%, #fff4cf 46%, #d4a24a 54%, #8a5f1c 80%, #c99a45 100%);
+    background: linear-gradient(110deg, #CDBBA6 0%, #E4D7C6 30%, #FFFBF4 46%, #E4D7C6 54%, #CDBBA6 80%, #DCCDBA 100%);
     background-size: 300% 100%;
     background-position: 100% 0;
-    filter: drop-shadow(0 0 18px rgba(217, 170, 90, 0.45));
+    filter: drop-shadow(0 0 18px rgba(240, 228, 212, 0.35));
     animation: curtain-shine 1.6s ease-in-out 0.9s forwards;
   }
   .curtain-line { transform: scaleX(0); animation: curtain-line 0.9s ease 1s forwards; }

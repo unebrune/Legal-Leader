@@ -1040,3 +1040,110 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .admin-bubble, .admin-glow, .admin-stat-orb, .admin-rise, .admin-progress > span, .admin-pulse::after { animation: none; }
 }
+
+/* =========================================================
+   Article : parchemin qui se déroule
+   ========================================================= */
+.parch-stage { position: relative; --roll-h: 66px; --overhang: 18px; margin-top: calc(var(--roll-h) / 2); }
+.parch-sheet {
+  position: relative;
+  background: url(/parchemin-feuille.webp) top center / 100% auto repeat-y;
+  color: #3a2414;
+  will-change: clip-path;
+}
+.parch-sheet::before {
+  /* légère lumière chaude au centre + ombre portée des rouleaux */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(40, 20, 5, 0.38), rgba(40, 20, 5, 0) 70px),
+    linear-gradient(to top, rgba(40, 20, 5, 0.3), rgba(40, 20, 5, 0) 60px),
+    radial-gradient(120% 60% at 50% 30%, rgba(255, 248, 228, 0.28), transparent 70%);
+}
+.parch-shadow {
+  position: absolute; left: 3%; right: 3%; top: 0; height: 0;
+  box-shadow: 0 60px 70px -40px rgba(0, 0, 0, 0.8), 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+}
+.parch-roll {
+  position: absolute; left: calc(var(--overhang) * -1); right: calc(var(--overhang) * -1);
+  height: var(--roll-h); margin-top: calc(var(--roll-h) / -2);
+  display: flex; align-items: center; z-index: 3;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.55));
+}
+.parch-roll-top { top: 0; }
+.parch-roll-bottom { top: 0; will-change: transform; }
+.parch-roll-paper {
+  position: relative; flex: 1; height: 100%; border-radius: 8px / 50%;
+  background-image:
+    linear-gradient(to bottom,
+      rgba(70, 40, 12, 0.75) 0%, rgba(120, 80, 35, 0.35) 12%, rgba(255, 246, 222, 0.0) 28%,
+      rgba(255, 250, 236, 0.55) 40%, rgba(255, 250, 236, 0.0) 54%,
+      rgba(90, 55, 20, 0.25) 72%, rgba(55, 30, 8, 0.7) 92%, rgba(35, 18, 4, 0.85) 100%),
+    repeating-linear-gradient(to bottom, rgba(90, 60, 25, 0) 0 9px, rgba(90, 60, 25, 0.12) 9px 10px),
+    url(/parchemin-rouleau.jpg);
+  background-size: 100% 100%, 100% 100%, 100% 220px;
+  background-position: 0 0, 0 var(--spin, 0px), 0 var(--spin, 0px);
+}
+.parch-roll-end {
+  position: absolute; top: 0; bottom: 0; width: 20px; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 50%, #3b2210 0 8%, transparent 9%),
+    repeating-radial-gradient(ellipse at 50% 50%, #ead9b2 0 2.4px, #a98352 2.4px 3.4px),
+    #d9c39a;
+  box-shadow: inset -3px 0 6px rgba(60, 30, 8, 0.6), inset 3px 0 4px rgba(255, 245, 220, 0.4);
+}
+.parch-roll-end-l { left: -9px; }
+.parch-roll-end-r { right: -9px; }
+.parch-knob { position: relative; display: flex; align-items: center; height: 100%; flex: none; }
+.parch-knob-rod {
+  width: 16px; height: 22px;
+  background: linear-gradient(to bottom, #1c0d05, #6b4223 30%, #a8784a 45%, #5a3418 65%, #160a03);
+}
+.parch-knob-ring {
+  width: 7px; height: 34px; border-radius: 2px;
+  background: linear-gradient(to bottom, #1a0c04, #4a2a12 25%, #8a5a30 45%, #3a1f0c 70%, #120802);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.parch-knob-ball {
+  width: 30px; height: 40px; border-radius: 50% 50% 46% 46% / 50%;
+  background: radial-gradient(circle at 38% 30%, #c08a58 0%, #7a4a26 28%, #3d200d 62%, #150902 100%);
+  box-shadow: inset -2px -3px 6px rgba(0, 0, 0, 0.6), inset 2px 2px 3px rgba(255, 210, 160, 0.25);
+}
+.parch-roll-busy { animation: parch-wobble 0.9s ease-in-out infinite alternate; }
+@keyframes parch-wobble { from { transform: translateY(0) rotate(-0.15deg); } to { transform: translateY(-1px) rotate(0.15deg); } }
+
+/* Écriture sur le parchemin */
+.parch-ink { color: #2b1409; text-shadow: 0 0 0.6px rgba(43, 20, 9, 0.55); }
+.parch-body { font-size: 17px; line-height: 1.9; color: #3a2414; text-shadow: 0 0 0.5px rgba(58, 36, 20, 0.45); }
+.parch-body > * + * { margin-top: 1.35em; }
+.parch-body h2 {
+  margin-top: 2.2em; font-size: 1.45rem; line-height: 1.3; font-weight: 600; color: #400A16;
+  display: flex; align-items: center; gap: 0.6em;
+}
+.parch-body h2::before { content: "❦"; font-size: 0.85em; color: #400A16; opacity: 0.85; }
+.parch-body ul { list-style: none; padding-left: 0.2em; }
+.parch-body ul li { position: relative; padding-left: 1.6em; }
+.parch-body ul li::before { content: "✠"; position: absolute; left: 0; top: 0; color: #400A16; font-size: 0.85em; }
+.parch-body > p:first-of-type::first-letter {
+  float: left; font-size: 3.9em; line-height: 0.86; font-weight: 600;
+  margin: 0.08em 0.16em 0 0; padding: 0.14em 0.2em 0.12em;
+  color: #F3E7D3; background: radial-gradient(circle at 35% 30%, #6a1626, #400A16 60%, #2a050d);
+  border: 1px solid rgba(64, 10, 22, 0.9);
+  box-shadow: 0 0 0 3px rgba(226, 206, 166, 0.9), 0 0 0 4px rgba(64, 10, 22, 0.75);
+  text-shadow: none;
+}
+.parch-figure {
+  padding: 8px; border: 1px solid rgba(64, 30, 10, 0.55);
+  box-shadow: 0 0 0 4px rgba(226, 206, 166, 0.4), 0 0 0 5px rgba(64, 30, 10, 0.35);
+}
+.parch-figure img { mix-blend-mode: multiply; filter: sepia(0.35) saturate(0.8) contrast(1.04); }
+.parch-rule { display: flex; align-items: center; gap: 14px; color: #400A16; }
+.parch-rule::before, .parch-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(64, 10, 22, 0.55), transparent); }
+@media (max-width: 640px) {
+  .parch-stage { --roll-h: 48px; --overhang: 10px; }
+  .parch-knob-ball { width: 20px; height: 28px; }
+  .parch-knob-rod { width: 8px; height: 16px; }
+  .parch-knob-ring { width: 5px; height: 24px; }
+  .parch-roll-end { width: 14px; }
+  .parch-body { font-size: 16px; line-height: 1.8; }
+}

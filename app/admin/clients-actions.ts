@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { createServiceClient } from "@/lib/supabase/service";
-import { DOSSIER_STATUSES } from "@/lib/espace";
+import { DOSSIER_STATUSES, DOC_CATEGORIES, REQUEST_KINDS } from "@/lib/espace";
 import { sendPasswordSetupEmail } from "@/lib/password-setup";
 
 export type ClientResult = {
@@ -109,9 +109,12 @@ export async function updateClient(formData: FormData) {
       full_name: String(formData.get("full_name") || "").trim(),
       company: String(formData.get("company") || "").trim() || null,
       phone: String(formData.get("phone") || "").trim() || null,
-      notes: String(formData.get("notes") || "").trim() || null,
     })
     .eq("id", id);
+  // notes internes : table réservée au cabinet, jamais lisible par le client
+  await supabase
+    .from("ec_client_notes")
+    .upsert({ client_id: id, notes: String(formData.get("notes") || "").trim() || null, updated_at: new Date().toISOString() });
   revalidatePath(`/admin/clients/${id}`);
 }
 
@@ -164,7 +167,13 @@ export async function updateDossier(formData: FormData) {
   if (formData.has("title")) patch.title = String(formData.get("title") || "").trim() || "Dossier";
   if (formData.has("service_type")) patch.service_type = String(formData.get("service_type") || "").trim() || null;
   if (formData.has("description")) patch.description = String(formData.get("description") || "").trim() || null;
-  await supabase.from("ec_dossiers").update(patch).eq("id", id);
+  const upd: Record<string, string | number | null> = { ...patch };
+  if (formData.has("progress")) {
+    const raw = String(formData.get("progress") || "").trim();
+    const n = Number(raw);
+    upd.progress = raw === "" || Number.isNaN(n) ? null : Math.max(0, Math.min(100, Math.round(n)));
+  }
+  await supabase.from("ec_dossiers").update(upd).eq("id", id);
   revalidatePath(`/admin/dossiers/${id}`);
 }
 
@@ -192,7 +201,12 @@ export async function sendCabinetMessage(formData: FormData) {
   revalidatePath(`/admin/dossiers/${dossierId}`);
 }
 
-export async function registerCabinetDocument(dossierId: string, fileName: string, storagePath: string) {
+export async function registerCabinetDocument(
+  dossierId: string,
+  fileName: string,
+  storagePath: string,
+  meta?: { mime?: string; size?: number; category?: string }
+) {
   const { supabase, user } = await requireAdmin();
   const { error } = await supabase.from("ec_documents").insert({
     dossier_id: dossierId,
@@ -200,6 +214,10 @@ export async function registerCabinetDocument(dossierId: string, fileName: strin
     file_name: fileName,
     storage_path: storagePath,
     uploaded_by: "cabinet",
+    status: "valide",
+    mime_type: meta?.mime ?? null,
+    size_bytes: meta?.size ?? null,
+    category: DOC_CATEGORIES.some((c) => c.value === meta?.category) ? meta?.category : "autre",
   });
   revalidatePath(`/admin/dossiers/${dossierId}`);
   return error ? error.message : null;
@@ -209,8 +227,129 @@ export async function deleteDocument(formData: FormData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get("id"));
   const dossierId = String(formData.get("dossier_id"));
-  const { data: doc } = await supabase.from("ec_documents").select("storage_path").eq("id", id).single();
-  if (doc) await supabase.storage.from("client-documents").remove([doc.storage_path]);
-  await supabase.from("ec_documents").delete().eq("id", id);
+  // le document et, s'il s'agit de l'original, toutes ses versions
+  const { data: docs } = await supabase.from("ec_documents").select("id, storage_path").or(`id.eq.${id},version_of.eq.${id}`).eq("dossier_id", dossierId);
+  const paths = (docs ?? []).map((x) => x.storage_path);
+  if (paths.length) await supabase.storage.from("client-documents").remove(paths);
+  await supabase.from("ec_documents").delete().eq("id", id).eq("dossier_id", dossierId);
   revalidatePath(`/admin/dossiers/${dossierId}`);
+}
+
+// ------------------------------------------------- Vérification des documents
+
+const REVIEW_STATUSES = ["recu", "verification", "valide", "refuse"];
+
+export async function reviewDocument(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const dossierId = String(formData.get("dossier_id"));
+  const status = String(formData.get("status") || "");
+  const comment = String(formData.get("comment") || "").trim();
+  if (!REVIEW_STATUSES.includes(status)) return;
+  await supabase
+    .from("ec_documents")
+    .update({ status, review_comment: comment || null, reviewed_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("dossier_id", dossierId);
+
+  // refus : on peut demander directement une nouvelle pièce au client
+  if (status === "refuse" && formData.get("ask_new") === "on") {
+    const { data: doc } = await supabase.from("ec_documents").select("file_name").eq("id", id).single();
+    await supabase.from("ec_requests").insert({
+      dossier_id: dossierId,
+      kind: "document",
+      title: `Nouvelle version : ${doc?.file_name ?? "document"}`,
+      description: comment || null,
+    });
+  }
+  revalidatePath(`/admin/dossiers/${dossierId}`);
+}
+
+/** Lien de téléchargement temporaire (2 minutes) pour le cabinet. */
+export async function getDocumentUrl(documentId: string) {
+  const { supabase } = await requireAdmin();
+  const { data: doc } = await supabase.from("ec_documents").select("storage_path, file_name").eq("id", documentId).single();
+  if (!doc) return null;
+  const { data } = await supabase.storage.from("client-documents").createSignedUrl(doc.storage_path, 120, { download: doc.file_name });
+  return data?.signedUrl ?? null;
+}
+
+// ------------------------------------------------------ Demandes au client
+
+export async function createRequest(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const dossierId = String(formData.get("dossier_id"));
+  const kind = String(formData.get("kind") || "document");
+  const title = String(formData.get("title") || "").trim();
+  if (!title || !REQUEST_KINDS.some((k) => k.value === kind)) return;
+  const due = String(formData.get("due_date") || "").trim();
+  await supabase.from("ec_requests").insert({
+    dossier_id: dossierId,
+    kind,
+    title: title.slice(0, 200),
+    description: String(formData.get("description") || "").trim() || null,
+    urgent: formData.get("urgent") === "on",
+    due_date: /^\d{4}-\d{2}-\d{2}$/.test(due) ? due : null,
+  });
+  revalidatePath(`/admin/dossiers/${dossierId}`);
+}
+
+export async function setRequestStatus(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const dossierId = String(formData.get("dossier_id"));
+  const status = String(formData.get("status"));
+  if (!["a_faire", "cloture"].includes(status)) return;
+  await supabase.from("ec_requests").update({ status }).eq("id", id).eq("dossier_id", dossierId);
+  revalidatePath(`/admin/dossiers/${dossierId}`);
+}
+
+export async function deleteRequest(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const dossierId = String(formData.get("dossier_id"));
+  await supabase.from("ec_requests").delete().eq("id", id).eq("dossier_id", dossierId);
+  revalidatePath(`/admin/dossiers/${dossierId}`);
+}
+
+// --------------------------------------------- Rendez-vous et échéances
+
+export async function createEvent(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const clientId = String(formData.get("client_id"));
+  const dossierId = String(formData.get("dossier_id") || "") || null;
+  const kind = String(formData.get("kind") || "rdv");
+  const title = String(formData.get("title") || "").trim();
+  const date = String(formData.get("date") || "");
+  const time = String(formData.get("time") || "") || "09:00";
+  if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !["rdv", "echeance"].includes(kind)) return;
+  // heure saisie en heure de Paris
+  const startsAt = parisToIso(date, time);
+  await supabase.from("ec_events").insert({
+    client_id: clientId,
+    dossier_id: dossierId,
+    kind,
+    title: title.slice(0, 200),
+    starts_at: startsAt,
+    location: String(formData.get("location") || "").trim() || null,
+    notes: String(formData.get("notes") || "").trim() || null,
+  });
+  if (dossierId) revalidatePath(`/admin/dossiers/${dossierId}`);
+  revalidatePath(`/admin/clients/${clientId}`);
+}
+
+export async function deleteEvent(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const back = String(formData.get("back") || "/admin/clients");
+  await supabase.from("ec_events").delete().eq("id", id);
+  revalidatePath(back);
+}
+
+/** Convertit une date + heure de Paris en ISO UTC (gère l'heure d'été). */
+function parisToIso(date: string, time: string) {
+  const guess = new Date(`${date}T${time}:00Z`);
+  const parisStr = guess.toLocaleString("sv-SE", { timeZone: "Europe/Paris" }).replace(" ", "T");
+  const offsetMs = new Date(parisStr + "Z").getTime() - guess.getTime();
+  return new Date(guess.getTime() - offsetMs).toISOString();
 }

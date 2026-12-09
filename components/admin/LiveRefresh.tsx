@@ -13,6 +13,7 @@ export default function LiveRefresh({ dossierId }: { dossierId: string }) {
       .channel(`admin-dossier-${dossierId}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_messages", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_documents", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "ec_activity", filter: `dossier_id=eq.${dossierId}` }, () => router.refresh())
       .subscribe();
     const t = setInterval(() => router.refresh(), 60000);
     return () => {
